@@ -4,15 +4,15 @@ Imports support CSV and JSON records. Each record describes one vocabulary item;
 
 ## CSV
 
-Use one row per item. Required columns are `language`, `term`, `reading`, `meaning`, and `meaning_lang`; `meta` is optional and contains a JSON object.
+Use one row per item. Required columns are `language`, `term`, `pronounce`, `meaning`, and `meaning_lang`; `meta` is optional and contains a JSON object.
 
 ```csv
-language,term,reading,meaning,meaning_lang,meta
+language,term,pronounce,meaning,meaning_lang,meta
 zh,你好,nǐ hǎo,xin chào,vi,"{""level"":1}"
 en,hello,,xin chào,vi,"{""partOfSpeech"":""interjection""}"
 ```
 
-An empty `reading` is acceptable when the language does not use a reading field. Use `{}` or leave `meta` empty when there is no extra metadata.
+An empty `pronounce` is acceptable when the language does not use a pronounce field. Use `{}` or leave `meta` empty when there is no extra metadata.
 
 ## JSON
 
@@ -23,7 +23,7 @@ Use an array of records with the same fields:
   {
     "language": "zh",
     "term": "你好",
-    "reading": "nǐ hǎo",
+    "pronounce": "nǐ hǎo",
     "meaning": "xin chào",
     "meaning_lang": "vi",
     "meta": { "level": 1 }
