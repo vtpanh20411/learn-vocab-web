@@ -1,10 +1,9 @@
-import type { DateString } from './types';
+import type { CardState, DateString } from './types';
 
 export interface LearningStats {
   startedWords: number;
   unanswered: number;
   dueToday: number;
-  totalReviews: number;
   streak: number;
   stages: {
     learning: number;
@@ -12,11 +11,6 @@ export interface LearningStats {
     mastered: number;
   };
   last14: Array<{ day: DateString; count: number }>;
-  accuracy30: {
-    percent: number | null;
-    remembered: number;
-    total: number;
-  };
   decks: Array<{
     name: string;
     total: number;
@@ -29,11 +23,18 @@ export interface RawLearningStats {
   startedWords: number;
   unanswered: number;
   dueToday: number;
-  totalReviews: number;
   boxes: Record<string, number>;
   reviewDays: Array<{ day: DateString; count: number }>;
-  ratings30: Record<string, number>;
   decks: Array<{ name: string; total: number; started: number; mastered: number }>;
+}
+
+export type DeckWordStage = 'toLearn' | 'learning' | 'reviewing' | 'mastered';
+
+export function getDeckWordStage(card: Pick<CardState, 'box' | 'reps'> | null): DeckWordStage {
+  if (!card || card.reps === 0) return 'toLearn';
+  if (card.box >= 5) return 'mastered';
+  if (card.box >= 2) return 'reviewing';
+  return 'learning';
 }
 
 function asNumber(value: unknown): number {
@@ -75,25 +76,13 @@ export function transformLearningStats(raw: RawLearningStats, today: DateString)
     return { day, count: counts.get(day) ?? 0 };
   });
 
-  const forgot = asNumber(raw.ratings30.forget);
-  const hard = asNumber(raw.ratings30.hard);
-  const easy = asNumber(raw.ratings30.easy);
-  const total = forgot + hard + easy;
-  const remembered = hard + easy;
-
   return {
     startedWords: asNumber(raw.startedWords),
     unanswered: asNumber(raw.unanswered),
     dueToday: asNumber(raw.dueToday),
-    totalReviews: asNumber(raw.totalReviews),
     streak: calculateStreak(last14, today),
     stages: { learning, reviewing, mastered },
     last14,
-    accuracy30: {
-      percent: total === 0 ? null : Math.round((remembered / total) * 100),
-      remembered,
-      total,
-    },
     decks: raw.decks.map((deck) => ({
       name: deck.name,
       total: asNumber(deck.total),

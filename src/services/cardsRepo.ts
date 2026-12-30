@@ -80,6 +80,11 @@ export interface ProgressRow {
   card: CardState;
 }
 
+export interface DeckWordProgress {
+  item: Item;
+  card: CardState | null;
+}
+
 /* ------------------------------------------------------------------ */
 /* Row shapes returned by Supabase                                     */
 /* ------------------------------------------------------------------ */
@@ -245,6 +250,56 @@ export async function getItems(ids: string[]): Promise<Record<string, Item>> {
     for (const row of data as ItemRow[]) result[row.id] = toItem(row);
   }
   return result;
+}
+
+/** Returns every word in a deck together with this user's optional review state. */
+export async function loadDeckProgress(
+  languageCode: string,
+  deckName: string,
+): Promise<DeckWordProgress[]> {
+  const { data: matchingDecks, error: deckError } = await supabase
+    .from('decks')
+    .select('id')
+    .eq('language_code', languageCode)
+    .eq('name', deckName)
+    .limit(2);
+  if (deckError) fail('loadDeckProgress (deck)', deckError);
+  if (!matchingDecks || matchingDecks.length === 0) {
+    throw new Error(`loadDeckProgress: deck not found: ${deckName}`);
+  }
+  if (matchingDecks.length > 1) {
+    throw new Error(`loadDeckProgress: deck name is ambiguous: ${deckName}`);
+  }
+  const deckId = matchingDecks[0].id as string;
+
+  const { data: deckItems, error: itemsError } = await supabase
+    .from('deck_items')
+    .select('item_id, position')
+    .eq('deck_id', deckId)
+    .order('position');
+  if (itemsError) fail('loadDeckProgress (items)', itemsError);
+
+  const itemIds = (deckItems as Array<{ item_id: string }>).map((row) => row.item_id);
+  const items = await getItems(itemIds);
+  const cardsById: Record<string, CardState> = {};
+
+  for (const part of chunk(itemIds, 100)) {
+    const { data, error } = await supabase
+      .from('cards')
+      .select(CARD_COLUMNS)
+      .in('item_id', part);
+    if (error) fail('loadDeckProgress (cards)', error);
+    for (const row of data as CardRow[]) {
+      const card = toCard(row);
+      cardsById[card.itemId] = card;
+    }
+  }
+
+  return itemIds.flatMap((itemId) => {
+    const item = items[itemId];
+    if (!item) return [];
+    return [{ item, card: cardsById[itemId] ?? null }];
+  });
 }
 
 /* ------------------------------------------------------------------ */

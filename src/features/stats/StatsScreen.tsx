@@ -1,11 +1,13 @@
 import { useEffect, useState, type CSSProperties } from 'react';
-import type { Language } from '../../services/cardsRepo';
+import { getDeckWordStage } from '../../core';
+import { loadDeckProgress, type DeckWordProgress, type Language } from '../../services/cardsRepo';
 import { getStats, type LearningStats } from '../../services/learningRepo';
 import { tStats as s } from '../../i18n/en.stats';
 
 export default function StatsScreen({ language }: { language: Language }) {
   const [stats, setStats] = useState<LearningStats | null>(null);
   const [error, setError] = useState<string | null>(null);
+  const [expandedDeck, setExpandedDeck] = useState<string | null>(null);
 
   useEffect(() => {
     let cancelled = false;
@@ -22,7 +24,7 @@ export default function StatsScreen({ language }: { language: Language }) {
 
   if (error) return <p role="alert" style={{ color: '#b00020' }}>{error}</p>;
   if (!stats) return <p>{s.loading}</p>;
-  if (stats.startedWords === 0) return <p>{s.empty}</p>;
+  if (stats.startedWords === 0 && stats.decks.length === 0) return <p>{s.empty}</p>;
 
   const { stages, unanswered } = stats;
   const stageTotal = unanswered + stages.learning + stages.reviewing + stages.mastered;
@@ -42,7 +44,6 @@ export default function StatsScreen({ language }: { language: Language }) {
         <Tile label={s.wordsStarted} value={String(stats.startedWords)} />
         <Tile label={s.dueToday} value={String(stats.dueToday)} />
         <Tile label={s.streak} value={`${stats.streak} ${s.streakUnit(stats.streak)}`} />
-        <Tile label={s.totalReviews} value={String(stats.totalReviews)} />
       </div>
 
       <section>
@@ -90,32 +91,33 @@ export default function StatsScreen({ language }: { language: Language }) {
         </div>
       </section>
 
-      <section>
-        <h3 style={heading}>{s.accuracyTitle}</h3>
-        {stats.accuracy30.percent === null ? (
-          <p style={{ margin: 0 }}>{s.accuracyNone}</p>
-        ) : (
-          <>
-            <div style={{ fontSize: 28, fontWeight: 600 }}>{stats.accuracy30.percent}%</div>
-            <div style={{ fontSize: 13, color: '#666' }}>
-              {s.accuracyDetail(stats.accuracy30.remembered, stats.accuracy30.total)}
-            </div>
-          </>
-        )}
-      </section>
-
       {stats.decks.length > 0 && (
         <section>
           <h3 style={heading}>{s.decksTitle}</h3>
           <div style={{ display: 'grid', gap: 12 }}>
             {stats.decks.map((deck) => (
-              <div key={deck.name}>
-                <div style={{ display: 'flex', justifyContent: 'space-between' }}>
-                  <strong>{deck.name}</strong>
-                  <span style={{ fontSize: 13, color: '#666' }}>
-                    {s.deckProgress(deck.started, deck.total, deck.mastered)}
+              <div key={deck.name} style={{ borderBottom: '1px solid #ddd', paddingBottom: 8 }}>
+                <button
+                  type="button"
+                  aria-expanded={expandedDeck === deck.name}
+                  onClick={() => setExpandedDeck((current) => current === deck.name ? null : deck.name)}
+                  style={{
+                    width: '100%',
+                    border: 0,
+                    padding: 0,
+                    background: 'transparent',
+                    color: 'inherit',
+                    textAlign: 'left',
+                    cursor: 'pointer',
+                  }}
+                >
+                  <span style={{ display: 'flex', justifyContent: 'space-between', gap: 8 }}>
+                    <strong>{deck.name}</strong>
+                    <span style={{ fontSize: 13, color: '#666' }}>
+                      {s.deckProgress(deck.started, deck.total, deck.mastered)}
+                    </span>
                   </span>
-                </div>
+                </button>
                 <div style={{ height: 10, background: '#eee', borderRadius: 5, overflow: 'hidden', marginTop: 4 }}>
                   <div
                     style={{
@@ -125,6 +127,9 @@ export default function StatsScreen({ language }: { language: Language }) {
                     }}
                   />
                 </div>
+                {expandedDeck === deck.name && (
+                  <DeckDetails languageCode={language.code} deckName={deck.name} />
+                )}
               </div>
             ))}
           </div>
@@ -132,6 +137,80 @@ export default function StatsScreen({ language }: { language: Language }) {
       )}
     </div>
   );
+}
+
+function DeckDetails({ languageCode, deckName }: { languageCode: string; deckName: string }) {
+  const [words, setWords] = useState<DeckWordProgress[] | null>(null);
+  const [error, setError] = useState<string | null>(null);
+  const [retry, setRetry] = useState(0);
+
+  useEffect(() => {
+    let cancelled = false;
+    setWords(null);
+    setError(null);
+    loadDeckProgress(languageCode, deckName).then(
+      (result) => {
+        if (!cancelled) setWords(result);
+      },
+      (cause: unknown) => {
+        if (!cancelled) setError(cause instanceof Error ? cause.message : s.deckDetailsFailed);
+      },
+    );
+    return () => {
+      cancelled = true;
+    };
+  }, [deckName, languageCode, retry]);
+
+  if (error) {
+    return (
+      <div>
+        <p role="alert" style={{ color: '#b00020' }}>{error}</p>
+        <button type="button" onClick={() => setRetry((current) => current + 1)}>
+          {s.deckDetailsRetry}
+        </button>
+      </div>
+    );
+  }
+  if (!words) return <p>{s.deckDetailsLoading}</p>;
+
+  return (
+    <ol style={{ display: 'grid', gap: 8, paddingLeft: 24, margin: '12px 0' }}>
+      {words.map(({ item, card }) => {
+        const stage = getDeckWordStage(card);
+        const stageLabel = {
+          toLearn: s.toLearn,
+          learning: s.stageLearning,
+          reviewing: s.stageReviewing,
+          mastered: s.stageMastered,
+        }[stage];
+        return (
+          <li key={item.id} style={{ border: '1px solid #eee', borderRadius: 8, padding: 10 }}>
+            <strong>{item.term}</strong>
+            {item.pronunciation && <span style={{ color: '#666' }}> ({item.pronunciation})</span>}
+            <div style={{ color: '#555', marginTop: 2 }}>{item.meaning}</div>
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, minmax(0, 1fr))', gap: 4, marginTop: 8, fontSize: 13 }}>
+              <span>{s.wordStage}: <strong>{stageLabel}</strong></span>
+              <span>
+                {s.reviewCycle}:{' '}
+                <strong>
+                  {card && card.reps > 0 ? `${s.spacedReview} · ${s.boxNumber(card.box + 1)}` : s.notInCycle}
+                </strong>
+              </span>
+              <span>{s.lastLearned}: <strong>{formatDate(card?.lastReviewed ?? null, s.notLearnedYet)}</strong></span>
+              <span>{s.nextLearnDate}: <strong>{formatDate(card?.dueDate ?? null, s.notScheduled)}</strong></span>
+            </div>
+          </li>
+        );
+      })}
+    </ol>
+  );
+}
+
+function formatDate(value: string | null, fallback: string): string {
+  if (!value) return fallback;
+  const [year, month, day] = value.split('-').map(Number);
+  return new Intl.DateTimeFormat(undefined, { dateStyle: 'medium' })
+    .format(new Date(year, month - 1, day));
 }
 
 function Tile({ label, value }: { label: string; value: string }) {

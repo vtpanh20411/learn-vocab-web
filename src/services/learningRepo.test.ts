@@ -2,19 +2,17 @@ import { describe, expect, it } from 'vitest';
 import { transformLearningStats } from '../core/stats';
 
 describe('transformLearningStats', () => {
-  it('builds stage totals, 14-day data, streak, accuracy, and deck progress', () => {
+  it('builds stage totals, 14-day data, streak, and deck progress', () => {
     const result = transformLearningStats({
       startedWords: 8,
       unanswered: 2,
       dueToday: 3,
-      totalReviews: 12,
       boxes: { '0': 2, '2': 2, '4': 1, '5': 1 },
       reviewDays: [
         { day: '2026-12-28', count: 2 },
         { day: '2026-12-29', count: 3 },
         { day: '2026-12-30', count: 1 },
       ],
-      ratings30: { forget: 2, hard: 3, easy: 5 },
       decks: [{ name: 'HSK 1', total: 10, started: 8, mastered: 1 }],
     }, '2026-12-30');
 
@@ -22,7 +20,6 @@ describe('transformLearningStats', () => {
     expect(result.last14).toHaveLength(14);
     expect(result.last14.at(-1)).toEqual({ day: '2026-12-30', count: 1 });
     expect(result.streak).toBe(3);
-    expect(result.accuracy30).toEqual({ percent: 80, remembered: 8, total: 10 });
   });
 
   it('allows a streak that is current through yesterday', () => {
@@ -30,10 +27,8 @@ describe('transformLearningStats', () => {
       startedWords: 1,
       unanswered: 0,
       dueToday: 0,
-      totalReviews: 2,
       boxes: {},
       reviewDays: [{ day: '2026-12-29', count: 1 }],
-      ratings30: {},
       decks: [],
     }, '2026-12-30');
 
