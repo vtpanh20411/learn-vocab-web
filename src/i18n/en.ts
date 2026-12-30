@@ -37,4 +37,38 @@ export const t = {
   dictionary: 'Open dictionary',
   progress: (reps: number, lapses: number, lastReviewed: string | null) =>
     `Reps: ${reps} · Lapses: ${lapses}${lastReviewed ? ` · Last: ${lastReviewed}` : ''}`,
+  study: 'Study',
+  stats: 'Statistics',
+  settings: 'Settings',
+  decks: 'Decks',
+  learnMoreWords: (count: number) => `Learn ${count} more words`,
+  noMoreNewWords: 'No more new words in your started decks. Start another deck in the Decks tab.',
+  loadingDecks: 'Loading decks...',
+  noDecks: 'No decks available.',
+  deckStarted: 'Started',
+  startDeck: 'Start deck',
+};
+
+export const tStats = {
+  loading: 'Loading statistics...',
+  empty: 'Start studying to see your statistics.',
+  title: 'Learning statistics',
+  wordsStarted: 'Words started',
+  dueToday: 'Due today',
+  streak: 'Streak',
+  streakUnit: (days: number) => days === 1 ? 'day' : 'days',
+  totalReviews: 'Total reviews',
+  stagesTitle: 'Word stages',
+  stageNew: 'New',
+  stageLearning: 'Learning',
+  stageReviewing: 'Reviewing',
+  stageMastered: 'Mastered',
+  last14: 'Reviews (last 14 days)',
+  accuracyTitle: 'Accuracy (30 days)',
+  accuracyNone: 'No reviews in the last 30 days.',
+  accuracyDetail: (remembered: number, total: number) =>
+    `${remembered} of ${total} reviews remembered`,
+  decksTitle: 'Deck progress',
+  deckProgress: (started: number, total: number, mastered: number) =>
+    `${started}/${total} started · ${mastered} mastered`,
 };

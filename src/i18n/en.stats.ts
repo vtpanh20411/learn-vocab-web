@@ -1,0 +1,1 @@
+export { tStats } from './en';

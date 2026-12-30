@@ -4,10 +4,13 @@ import { t } from './i18n/en';
 import { signOut } from './services/auth';
 import { useAuth } from './useAuth';
 import StudyScreen from './components/StudyScreen';
+import StatsScreen from './features/stats/StatsScreen';
+import SettingsScreen from './features/settings/SettingsScreen';
 import { listLanguages, setActiveLanguage, type Language } from './services/cardsRepo';
 
 export default function App() {
   const [mode, setMode] = useState('zh');
+  const [screen, setScreen] = useState<'study' | 'stats' | 'settings'>('study');
   const [languages, setLanguages] = useState<Language[]>([]);
   const [languagesLoading, setLanguagesLoading] = useState(true);
   const [languagesError, setLanguagesError] = useState<string | null>(null);
@@ -90,9 +93,22 @@ export default function App() {
           </button>
         ))}
       </div>
+      <div style={{ display: 'flex', gap: 8, marginBottom: 16 }}>
+        <button type="button" onClick={() => setScreen('study')} disabled={screen === 'study'}>
+          {t.study}
+        </button>
+        <button type="button" onClick={() => setScreen('stats')} disabled={screen === 'stats'}>
+          {t.stats}
+        </button>
+        <button type="button" onClick={() => setScreen('settings')} disabled={screen === 'settings'}>
+          {t.settings}
+        </button>
+      </div>
       {languagesLoading && <p>{t.loading}</p>}
       {languagesError && <p role="alert">{t.authErrorPrefix}{languagesError}</p>}
-      {!languagesLoading && activeLanguage && <StudyScreen language={activeLanguage} />}
+      {!languagesLoading && screen === 'study' && activeLanguage && <StudyScreen language={activeLanguage} />}
+      {!languagesLoading && screen === 'stats' && activeLanguage && <StatsScreen language={activeLanguage} />}
+      {!languagesLoading && screen === 'settings' && <SettingsScreen />}
     </main>
   );
 }

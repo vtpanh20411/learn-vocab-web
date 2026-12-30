@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from 'react';
-import { answer, currentItem, isFinished, remaining, startSession } from '../core';
+import { answer, currentItem, extendWithNew, isFinished, remaining, startSession } from '../core';
 import type { Rating, Session } from '../core';
 import {
   loadTodaySession,
@@ -7,6 +7,7 @@ import {
   type Item,
   type TodaySession,
 } from '../services/cardsRepo';
+import { loadMoreNew } from '../services/learningRepo';
 import { t } from '../i18n/en';
 
 export interface CurrentCard {
@@ -29,6 +30,8 @@ interface SessionState {
 }
 
 export function useSession(languageCode: string) {
+  const [noMoreNew, setNoMoreNew] = useState(false);
+  const [loadingMore, setLoadingMore] = useState(false);
   const [state, setState] = useState<SessionState>({
     status: 'loading',
     session: null,
@@ -41,6 +44,8 @@ export function useSession(languageCode: string) {
 
   const reload = useCallback(() => {
     let cancelled = false;
+    setNoMoreNew(false);
+    setLoadingMore(false);
     setState((previous) => ({
       ...previous,
       status: 'loading',
@@ -77,6 +82,44 @@ export function useSession(languageCode: string) {
   }, [languageCode]);
 
   useEffect(reload, [reload]);
+
+  const loadMore = useCallback(async () => {
+    if (loadingMore || state.status !== 'ready' || !state.session || !state.data) return;
+    setLoadingMore(true);
+    setNoMoreNew(false);
+    try {
+      const more = await loadMoreNew(languageCode, state.data.config.newPerDay);
+      if (more.itemIds.length === 0) {
+        setNoMoreNew(true);
+        return;
+      }
+      setState((previous) => {
+        if (!previous.session || !previous.data) return previous;
+        return {
+          ...previous,
+          session: extendWithNew(
+            previous.session,
+            more.itemIds,
+            Math.random,
+            previous.data.config.forwardRatio,
+          ),
+          data: {
+            ...previous.data,
+            items: { ...previous.data.items, ...more.items },
+            cards: { ...previous.data.cards, ...more.cards },
+          },
+        };
+      });
+    } catch (cause: unknown) {
+      setState((previous) => ({
+        ...previous,
+        error: cause instanceof Error ? cause.message : t.loadFailed,
+        status: 'error',
+      }));
+    } finally {
+      setLoadingMore(false);
+    }
+  }, [languageCode, loadingMore, state.status, state.session, state.data]);
 
   const rate = useCallback(async (rating: Rating) => {
     if (state.busy || state.status !== 'ready' || !state.session || !state.data) return;
@@ -146,5 +189,9 @@ export function useSession(languageCode: string) {
     counts,
     current,
     rate,
+    newPerDay: state.data?.config.newPerDay ?? 0,
+    noMoreNew,
+    loadingMore,
+    loadMore,
   };
 }
