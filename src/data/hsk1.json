@@ -1,1652 +1,1080 @@
 [
   {
-    "language": "zh",
+    "deck": "hsk-1",
     "term": "爱",
-    "pronounce": "ài",
-    "meaning": "yêu; tình yêu",
-    "meaning_lang": "vi",
-    "meta": {
-      "level": 1,
-      "standard": "HSK 2.0"
-    }
+    "pronunciation": "ài",
+    "meaning": "yêu",
+    "meaning_lang": "vi"
   },
   {
-    "language": "zh",
+    "deck": "hsk-1",
     "term": "八",
-    "pronounce": "bā",
+    "pronunciation": "bā",
     "meaning": "tám",
-    "meaning_lang": "vi",
-    "meta": {
-      "level": 1,
-      "standard": "HSK 2.0"
-    }
+    "meaning_lang": "vi"
   },
   {
-    "language": "zh",
+    "deck": "hsk-1",
     "term": "爸爸",
-    "pronounce": "bà ba",
-    "meaning": "bố; ba",
-    "meaning_lang": "vi",
-    "meta": {
-      "level": 1,
-      "standard": "HSK 2.0"
-    }
+    "pronunciation": "bàba",
+    "meaning": "bố",
+    "meaning_lang": "vi"
   },
   {
-    "language": "zh",
+    "deck": "hsk-1",
     "term": "杯子",
-    "pronounce": "bēi zi",
-    "meaning": "cốc; ly",
-    "meaning_lang": "vi",
-    "meta": {
-      "level": 1,
-      "standard": "HSK 2.0"
-    }
+    "pronunciation": "bēizi",
+    "meaning": "cái cốc",
+    "meaning_lang": "vi"
   },
   {
-    "language": "zh",
+    "deck": "hsk-1",
     "term": "北京",
-    "pronounce": "Běi jīng",
+    "pronunciation": "Běijīng",
     "meaning": "Bắc Kinh",
-    "meaning_lang": "vi",
-    "meta": {
-      "level": 1,
-      "standard": "HSK 2.0"
-    }
+    "meaning_lang": "vi"
   },
   {
-    "language": "zh",
+    "deck": "hsk-1",
     "term": "本",
-    "pronounce": "běn",
-    "meaning": "lượng từ cho sách",
-    "meaning_lang": "vi",
-    "meta": {
-      "level": 1,
-      "standard": "HSK 2.0"
-    }
+    "pronunciation": "běn",
+    "meaning": "quyển (lượng từ cho sách)",
+    "meaning_lang": "vi"
   },
   {
-    "language": "zh",
-    "term": "不",
-    "pronounce": "bù",
-    "meaning": "không; chẳng",
-    "meaning_lang": "vi",
-    "meta": {
-      "level": 1,
-      "standard": "HSK 2.0"
-    }
+    "deck": "hsk-1",
+    "term": "本子",
+    "pronunciation": "běnzi",
+    "meaning": "cuốn vở, sổ",
+    "meaning_lang": "vi"
   },
   {
-    "language": "zh",
+    "deck": "hsk-1",
     "term": "不客气",
-    "pronounce": "bú kè qi",
-    "meaning": "không có gì; đừng khách sáo",
-    "meaning_lang": "vi",
-    "meta": {
-      "level": 1,
-      "standard": "HSK 2.0"
-    }
+    "pronunciation": "bú kèqi",
+    "meaning": "đừng khách sáo",
+    "meaning_lang": "vi"
   },
   {
-    "language": "zh",
+    "deck": "hsk-1",
+    "term": "不",
+    "pronunciation": "bù",
+    "meaning": "không",
+    "meaning_lang": "vi"
+  },
+  {
+    "deck": "hsk-1",
     "term": "菜",
-    "pronounce": "cài",
-    "meaning": "món ăn; rau",
-    "meaning_lang": "vi",
-    "meta": {
-      "level": 1,
-      "standard": "HSK 2.0"
-    }
+    "pronunciation": "cài",
+    "meaning": "món ăn, rau",
+    "meaning_lang": "vi"
   },
   {
-    "language": "zh",
+    "deck": "hsk-1",
     "term": "茶",
-    "pronounce": "chá",
+    "pronunciation": "chá",
     "meaning": "trà",
-    "meaning_lang": "vi",
-    "meta": {
-      "level": 1,
-      "standard": "HSK 2.0"
-    }
+    "meaning_lang": "vi"
   },
   {
-    "language": "zh",
+    "deck": "hsk-1",
     "term": "吃",
-    "pronounce": "chī",
+    "pronunciation": "chī",
     "meaning": "ăn",
-    "meaning_lang": "vi",
-    "meta": {
-      "level": 1,
-      "standard": "HSK 2.0"
-    }
+    "meaning_lang": "vi"
   },
   {
-    "language": "zh",
+    "deck": "hsk-1",
     "term": "出租车",
-    "pronounce": "chū zū chē",
-    "meaning": "taxi; xe出租",
-    "meaning_lang": "vi",
-    "meta": {
-      "level": 1,
-      "standard": "HSK 2.0"
-    }
+    "pronunciation": "chūzūchē",
+    "meaning": "taxi",
+    "meaning_lang": "vi"
   },
   {
-    "language": "zh",
+    "deck": "hsk-1",
     "term": "打电话",
-    "pronounce": "dǎ diàn huà",
+    "pronunciation": "dǎ diànhuà",
     "meaning": "gọi điện thoại",
-    "meaning_lang": "vi",
-    "meta": {
-      "level": 1,
-      "standard": "HSK 2.0"
-    }
+    "meaning_lang": "vi"
   },
   {
-    "language": "zh",
+    "deck": "hsk-1",
     "term": "大",
-    "pronounce": "dà",
-    "meaning": "to; lớn",
-    "meaning_lang": "vi",
-    "meta": {
-      "level": 1,
-      "standard": "HSK 2.0"
-    }
+    "pronunciation": "dà",
+    "meaning": "lớn",
+    "meaning_lang": "vi"
   },
   {
-    "language": "zh",
+    "deck": "hsk-1",
     "term": "的",
-    "pronounce": "de",
-    "meaning": "trợ từ sở hữu/định ngữ",
-    "meaning_lang": "vi",
-    "meta": {
-      "level": 1,
-      "standard": "HSK 2.0"
-    }
+    "pronunciation": "de",
+    "meaning": "của (trợ từ sở hữu)",
+    "meaning_lang": "vi"
   },
   {
-    "language": "zh",
+    "deck": "hsk-1",
     "term": "点",
-    "pronounce": "diǎn",
-    "meaning": "giờ; một chút; điểm",
-    "meaning_lang": "vi",
-    "meta": {
-      "level": 1,
-      "standard": "HSK 2.0"
-    }
+    "pronunciation": "diǎn",
+    "meaning": "giờ (đồng hồ)",
+    "meaning_lang": "vi"
   },
   {
-    "language": "zh",
+    "deck": "hsk-1",
     "term": "电脑",
-    "pronounce": "diàn nǎo",
+    "pronunciation": "diànnǎo",
     "meaning": "máy tính",
-    "meaning_lang": "vi",
-    "meta": {
-      "level": 1,
-      "standard": "HSK 2.0"
-    }
+    "meaning_lang": "vi"
   },
   {
-    "language": "zh",
+    "deck": "hsk-1",
     "term": "电视",
-    "pronounce": "diàn shì",
-    "meaning": "ti-vi",
-    "meaning_lang": "vi",
-    "meta": {
-      "level": 1,
-      "standard": "HSK 2.0"
-    }
+    "pronunciation": "diànshì",
+    "meaning": "tivi",
+    "meaning_lang": "vi"
   },
   {
-    "language": "zh",
+    "deck": "hsk-1",
     "term": "电影",
-    "pronounce": "diàn yǐng",
-    "meaning": "phim; điện ảnh",
-    "meaning_lang": "vi",
-    "meta": {
-      "level": 1,
-      "standard": "HSK 2.0"
-    }
+    "pronunciation": "diànyǐng",
+    "meaning": "phim",
+    "meaning_lang": "vi"
   },
   {
-    "language": "zh",
+    "deck": "hsk-1",
     "term": "东西",
-    "pronounce": "dōng xi",
-    "meaning": "đồ vật; thứ",
-    "meaning_lang": "vi",
-    "meta": {
-      "level": 1,
-      "standard": "HSK 2.0"
-    }
+    "pronunciation": "dōngxi",
+    "meaning": "đồ vật",
+    "meaning_lang": "vi"
   },
   {
-    "language": "zh",
+    "deck": "hsk-1",
     "term": "都",
-    "pronounce": "dōu",
-    "meaning": "đều; tất cả",
-    "meaning_lang": "vi",
-    "meta": {
-      "level": 1,
-      "standard": "HSK 2.0"
-    }
+    "pronunciation": "dōu",
+    "meaning": "đều, tất cả",
+    "meaning_lang": "vi"
   },
   {
-    "language": "zh",
+    "deck": "hsk-1",
     "term": "读",
-    "pronounce": "dú",
+    "pronunciation": "dú",
     "meaning": "đọc",
-    "meaning_lang": "vi",
-    "meta": {
-      "level": 1,
-      "standard": "HSK 2.0"
-    }
+    "meaning_lang": "vi"
   },
   {
-    "language": "zh",
+    "deck": "hsk-1",
     "term": "对不起",
-    "pronounce": "duì bu qǐ",
+    "pronunciation": "duìbuqǐ",
     "meaning": "xin lỗi",
-    "meaning_lang": "vi",
-    "meta": {
-      "level": 1,
-      "standard": "HSK 2.0"
-    }
+    "meaning_lang": "vi"
   },
   {
-    "language": "zh",
+    "deck": "hsk-1",
     "term": "多",
-    "pronounce": "duō",
+    "pronunciation": "duō",
     "meaning": "nhiều",
-    "meaning_lang": "vi",
-    "meta": {
-      "level": 1,
-      "standard": "HSK 2.0"
-    }
+    "meaning_lang": "vi"
   },
   {
-    "language": "zh",
+    "deck": "hsk-1",
     "term": "多少",
-    "pronounce": "duō shao",
+    "pronunciation": "duōshao",
     "meaning": "bao nhiêu",
-    "meaning_lang": "vi",
-    "meta": {
-      "level": 1,
-      "standard": "HSK 2.0"
-    }
+    "meaning_lang": "vi"
   },
   {
-    "language": "zh",
+    "deck": "hsk-1",
     "term": "儿子",
-    "pronounce": "ér zi",
+    "pronunciation": "érzi",
     "meaning": "con trai",
-    "meaning_lang": "vi",
-    "meta": {
-      "level": 1,
-      "standard": "HSK 2.0"
-    }
+    "meaning_lang": "vi"
   },
   {
-    "language": "zh",
+    "deck": "hsk-1",
     "term": "二",
-    "pronounce": "èr",
+    "pronunciation": "èr",
     "meaning": "hai",
-    "meaning_lang": "vi",
-    "meta": {
-      "level": 1,
-      "standard": "HSK 2.0"
-    }
+    "meaning_lang": "vi"
   },
   {
-    "language": "zh",
-    "term": "饭店",
-    "pronounce": "fàn diàn",
-    "meaning": "nhà hàng; khách sạn",
-    "meaning_lang": "vi",
-    "meta": {
-      "level": 1,
-      "standard": "HSK 2.0"
-    }
+    "deck": "hsk-1",
+    "term": "饭馆",
+    "pronunciation": "fànguǎn",
+    "meaning": "quán ăn, nhà hàng",
+    "meaning_lang": "vi"
   },
   {
-    "language": "zh",
+    "deck": "hsk-1",
     "term": "飞机",
-    "pronounce": "fēi jī",
+    "pronunciation": "fēijī",
     "meaning": "máy bay",
-    "meaning_lang": "vi",
-    "meta": {
-      "level": 1,
-      "standard": "HSK 2.0"
-    }
+    "meaning_lang": "vi"
   },
   {
-    "language": "zh",
+    "deck": "hsk-1",
     "term": "分钟",
-    "pronounce": "fēn zhōng",
+    "pronunciation": "fēnzhōng",
     "meaning": "phút",
-    "meaning_lang": "vi",
-    "meta": {
-      "level": 1,
-      "standard": "HSK 2.0"
-    }
+    "meaning_lang": "vi"
   },
   {
-    "language": "zh",
+    "deck": "hsk-1",
     "term": "高兴",
-    "pronounce": "gāo xìng",
-    "meaning": "vui; vui vẻ",
-    "meaning_lang": "vi",
-    "meta": {
-      "level": 1,
-      "standard": "HSK 2.0"
-    }
+    "pronunciation": "gāoxìng",
+    "meaning": "vui",
+    "meaning_lang": "vi"
   },
   {
-    "language": "zh",
+    "deck": "hsk-1",
     "term": "个",
-    "pronounce": "gè",
-    "meaning": "lượng từ phổ biến",
-    "meaning_lang": "vi",
-    "meta": {
-      "level": 1,
-      "standard": "HSK 2.0"
-    }
+    "pronunciation": "gè",
+    "meaning": "cái (lượng từ chung)",
+    "meaning_lang": "vi"
   },
   {
-    "language": "zh",
+    "deck": "hsk-1",
     "term": "工作",
-    "pronounce": "gōng zuò",
-    "meaning": "làm việc; công việc",
-    "meaning_lang": "vi",
-    "meta": {
-      "level": 1,
-      "standard": "HSK 2.0"
-    }
+    "pronunciation": "gōngzuò",
+    "meaning": "công việc, làm việc",
+    "meaning_lang": "vi"
   },
   {
-    "language": "zh",
+    "deck": "hsk-1",
     "term": "狗",
-    "pronounce": "gǒu",
+    "pronunciation": "gǒu",
     "meaning": "chó",
-    "meaning_lang": "vi",
-    "meta": {
-      "level": 1,
-      "standard": "HSK 2.0"
-    }
+    "meaning_lang": "vi"
   },
   {
-    "language": "zh",
+    "deck": "hsk-1",
     "term": "汉语",
-    "pronounce": "Hàn yǔ",
-    "meaning": "tiếng Trung",
-    "meaning_lang": "vi",
-    "meta": {
-      "level": 1,
-      "standard": "HSK 2.0"
-    }
+    "pronunciation": "Hànyǔ",
+    "meaning": "tiếng Hán",
+    "meaning_lang": "vi"
   },
   {
-    "language": "zh",
+    "deck": "hsk-1",
     "term": "好",
-    "pronounce": "hǎo",
-    "meaning": "tốt; khỏe",
-    "meaning_lang": "vi",
-    "meta": {
-      "level": 1,
-      "standard": "HSK 2.0"
-    }
+    "pronunciation": "hǎo",
+    "meaning": "tốt",
+    "meaning_lang": "vi"
   },
   {
-    "language": "zh",
+    "deck": "hsk-1",
     "term": "喝",
-    "pronounce": "hē",
+    "pronunciation": "hē",
     "meaning": "uống",
-    "meaning_lang": "vi",
-    "meta": {
-      "level": 1,
-      "standard": "HSK 2.0"
-    }
+    "meaning_lang": "vi"
   },
   {
-    "language": "zh",
+    "deck": "hsk-1",
     "term": "和",
-    "pronounce": "hé",
-    "meaning": "và; với",
-    "meaning_lang": "vi",
-    "meta": {
-      "level": 1,
-      "standard": "HSK 2.0"
-    }
+    "pronunciation": "hé",
+    "meaning": "và",
+    "meaning_lang": "vi"
   },
   {
-    "language": "zh",
+    "deck": "hsk-1",
     "term": "很",
-    "pronounce": "hěn",
+    "pronunciation": "hěn",
     "meaning": "rất",
-    "meaning_lang": "vi",
-    "meta": {
-      "level": 1,
-      "standard": "HSK 2.0"
-    }
+    "meaning_lang": "vi"
   },
   {
-    "language": "zh",
+    "deck": "hsk-1",
     "term": "后面",
-    "pronounce": "hòu mian",
-    "meaning": "phía sau; đằng sau",
-    "meaning_lang": "vi",
-    "meta": {
-      "level": 1,
-      "standard": "HSK 2.0"
-    }
+    "pronunciation": "hòumian",
+    "meaning": "phía sau",
+    "meaning_lang": "vi"
   },
   {
-    "language": "zh",
+    "deck": "hsk-1",
     "term": "回",
-    "pronounce": "huí",
-    "meaning": "trở về; quay lại",
-    "meaning_lang": "vi",
-    "meta": {
-      "level": 1,
-      "standard": "HSK 2.0"
-    }
+    "pronunciation": "huí",
+    "meaning": "về",
+    "meaning_lang": "vi"
   },
   {
-    "language": "zh",
+    "deck": "hsk-1",
     "term": "会",
-    "pronounce": "huì",
-    "meaning": "biết; có thể",
-    "meaning_lang": "vi",
-    "meta": {
-      "level": 1,
-      "standard": "HSK 2.0"
-    }
+    "pronunciation": "huì",
+    "meaning": "biết, có thể",
+    "meaning_lang": "vi"
   },
   {
-    "language": "zh",
+    "deck": "hsk-1",
+    "term": "火车站",
+    "pronunciation": "huǒchēzhàn",
+    "meaning": "ga tàu hỏa",
+    "meaning_lang": "vi"
+  },
+  {
+    "deck": "hsk-1",
     "term": "几",
-    "pronounce": "jǐ",
-    "meaning": "mấy; bao nhiêu",
-    "meaning_lang": "vi",
-    "meta": {
-      "level": 1,
-      "standard": "HSK 2.0"
-    }
+    "pronunciation": "jǐ",
+    "meaning": "mấy",
+    "meaning_lang": "vi"
   },
   {
-    "language": "zh",
+    "deck": "hsk-1",
     "term": "家",
-    "pronounce": "jiā",
-    "meaning": "nhà; gia đình",
-    "meaning_lang": "vi",
-    "meta": {
-      "level": 1,
-      "standard": "HSK 2.0"
-    }
+    "pronunciation": "jiā",
+    "meaning": "nhà",
+    "meaning_lang": "vi"
   },
   {
-    "language": "zh",
+    "deck": "hsk-1",
     "term": "叫",
-    "pronounce": "jiào",
-    "meaning": "gọi; tên là",
-    "meaning_lang": "vi",
-    "meta": {
-      "level": 1,
-      "standard": "HSK 2.0"
-    }
+    "pronunciation": "jiào",
+    "meaning": "gọi, tên là",
+    "meaning_lang": "vi"
   },
   {
-    "language": "zh",
+    "deck": "hsk-1",
     "term": "今天",
-    "pronounce": "jīn tiān",
+    "pronunciation": "jīntiān",
     "meaning": "hôm nay",
-    "meaning_lang": "vi",
-    "meta": {
-      "level": 1,
-      "standard": "HSK 2.0"
-    }
+    "meaning_lang": "vi"
   },
   {
-    "language": "zh",
+    "deck": "hsk-1",
     "term": "九",
-    "pronounce": "jiǔ",
+    "pronunciation": "jiǔ",
     "meaning": "chín",
-    "meaning_lang": "vi",
-    "meta": {
-      "level": 1,
-      "standard": "HSK 2.0"
-    }
+    "meaning_lang": "vi"
   },
   {
-    "language": "zh",
+    "deck": "hsk-1",
     "term": "开",
-    "pronounce": "kāi",
-    "meaning": "mở; lái (xe)",
-    "meaning_lang": "vi",
-    "meta": {
-      "level": 1,
-      "standard": "HSK 2.0"
-    }
+    "pronunciation": "kāi",
+    "meaning": "mở, lái",
+    "meaning_lang": "vi"
   },
   {
-    "language": "zh",
+    "deck": "hsk-1",
     "term": "看",
-    "pronounce": "kàn",
-    "meaning": "xem; nhìn",
-    "meaning_lang": "vi",
-    "meta": {
-      "level": 1,
-      "standard": "HSK 2.0"
-    }
+    "pronunciation": "kàn",
+    "meaning": "xem",
+    "meaning_lang": "vi"
   },
   {
-    "language": "zh",
+    "deck": "hsk-1",
     "term": "看见",
-    "pronounce": "kàn jiàn",
+    "pronunciation": "kànjiàn",
     "meaning": "nhìn thấy",
-    "meaning_lang": "vi",
-    "meta": {
-      "level": 1,
-      "standard": "HSK 2.0"
-    }
+    "meaning_lang": "vi"
   },
   {
-    "language": "zh",
+    "deck": "hsk-1",
     "term": "块",
-    "pronounce": "kuài",
-    "meaning": "đồng (khẩu ngữ); miếng",
-    "meaning_lang": "vi",
-    "meta": {
-      "level": 1,
-      "standard": "HSK 2.0"
-    }
+    "pronunciation": "kuài",
+    "meaning": "đồng (tiền), miếng",
+    "meaning_lang": "vi"
   },
   {
-    "language": "zh",
+    "deck": "hsk-1",
     "term": "来",
-    "pronounce": "lái",
+    "pronunciation": "lái",
     "meaning": "đến",
-    "meaning_lang": "vi",
-    "meta": {
-      "level": 1,
-      "standard": "HSK 2.0"
-    }
+    "meaning_lang": "vi"
   },
   {
-    "language": "zh",
+    "deck": "hsk-1",
     "term": "老师",
-    "pronounce": "lǎo shī",
-    "meaning": "giáo viên; thầy/cô giáo",
-    "meaning_lang": "vi",
-    "meta": {
-      "level": 1,
-      "standard": "HSK 2.0"
-    }
+    "pronunciation": "lǎoshī",
+    "meaning": "giáo viên",
+    "meaning_lang": "vi"
   },
   {
-    "language": "zh",
+    "deck": "hsk-1",
     "term": "了",
-    "pronounce": "le",
-    "meaning": "trợ từ chỉ sự hoàn thành/thay đổi",
-    "meaning_lang": "vi",
-    "meta": {
-      "level": 1,
-      "standard": "HSK 2.0"
-    }
+    "pronunciation": "le",
+    "meaning": "(trợ từ) đã, thay đổi tình trạng",
+    "meaning_lang": "vi"
   },
   {
-    "language": "zh",
+    "deck": "hsk-1",
     "term": "冷",
-    "pronounce": "lěng",
+    "pronunciation": "lěng",
     "meaning": "lạnh",
-    "meaning_lang": "vi",
-    "meta": {
-      "level": 1,
-      "standard": "HSK 2.0"
-    }
+    "meaning_lang": "vi"
   },
   {
-    "language": "zh",
+    "deck": "hsk-1",
     "term": "里",
-    "pronounce": "lǐ",
-    "meaning": "trong; bên trong",
-    "meaning_lang": "vi",
-    "meta": {
-      "level": 1,
-      "standard": "HSK 2.0"
-    }
+    "pronunciation": "lǐ",
+    "meaning": "trong",
+    "meaning_lang": "vi"
   },
   {
-    "language": "zh",
+    "deck": "hsk-1",
+    "term": "零",
+    "pronunciation": "líng",
+    "meaning": "số không",
+    "meaning_lang": "vi"
+  },
+  {
+    "deck": "hsk-1",
     "term": "六",
-    "pronounce": "liù",
+    "pronunciation": "liù",
     "meaning": "sáu",
-    "meaning_lang": "vi",
-    "meta": {
-      "level": 1,
-      "standard": "HSK 2.0"
-    }
+    "meaning_lang": "vi"
   },
   {
-    "language": "zh",
+    "deck": "hsk-1",
     "term": "妈妈",
-    "pronounce": "mā ma",
+    "pronunciation": "māma",
     "meaning": "mẹ",
-    "meaning_lang": "vi",
-    "meta": {
-      "level": 1,
-      "standard": "HSK 2.0"
-    }
+    "meaning_lang": "vi"
   },
   {
-    "language": "zh",
+    "deck": "hsk-1",
     "term": "吗",
-    "pronounce": "ma",
-    "meaning": "trợ từ nghi vấn (câu hỏi có/không)",
-    "meaning_lang": "vi",
-    "meta": {
-      "level": 1,
-      "standard": "HSK 2.0"
-    }
+    "pronunciation": "ma",
+    "meaning": "(trợ từ nghi vấn)",
+    "meaning_lang": "vi"
   },
   {
-    "language": "zh",
+    "deck": "hsk-1",
     "term": "买",
-    "pronounce": "mǎi",
+    "pronunciation": "mǎi",
     "meaning": "mua",
-    "meaning_lang": "vi",
-    "meta": {
-      "level": 1,
-      "standard": "HSK 2.0"
-    }
+    "meaning_lang": "vi"
   },
   {
-    "language": "zh",
+    "deck": "hsk-1",
     "term": "猫",
-    "pronounce": "māo",
+    "pronunciation": "māo",
     "meaning": "mèo",
-    "meaning_lang": "vi",
-    "meta": {
-      "level": 1,
-      "standard": "HSK 2.0"
-    }
+    "meaning_lang": "vi"
   },
   {
-    "language": "zh",
+    "deck": "hsk-1",
+    "term": "没",
+    "pronunciation": "méi",
+    "meaning": "không, chưa",
+    "meaning_lang": "vi"
+  },
+  {
+    "deck": "hsk-1",
     "term": "没关系",
-    "pronounce": "méi guān xi",
-    "meaning": "không sao; không có gì",
-    "meaning_lang": "vi",
-    "meta": {
-      "level": 1,
-      "standard": "HSK 2.0"
-    }
+    "pronunciation": "méi guānxi",
+    "meaning": "không sao",
+    "meaning_lang": "vi"
   },
   {
-    "language": "zh",
-    "term": "没有",
-    "pronounce": "méi yǒu",
-    "meaning": "không có; chưa có",
-    "meaning_lang": "vi",
-    "meta": {
-      "level": 1,
-      "standard": "HSK 2.0"
-    }
-  },
-  {
-    "language": "zh",
+    "deck": "hsk-1",
     "term": "米饭",
-    "pronounce": "mǐ fàn",
+    "pronunciation": "mǐfàn",
     "meaning": "cơm",
-    "meaning_lang": "vi",
-    "meta": {
-      "level": 1,
-      "standard": "HSK 2.0"
-    }
+    "meaning_lang": "vi"
   },
   {
-    "language": "zh",
-    "term": "名字",
-    "pronounce": "míng zi",
-    "meaning": "tên",
-    "meaning_lang": "vi",
-    "meta": {
-      "level": 1,
-      "standard": "HSK 2.0"
-    }
-  },
-  {
-    "language": "zh",
+    "deck": "hsk-1",
     "term": "明天",
-    "pronounce": "míng tiān",
+    "pronunciation": "míngtiān",
     "meaning": "ngày mai",
-    "meaning_lang": "vi",
-    "meta": {
-      "level": 1,
-      "standard": "HSK 2.0"
-    }
+    "meaning_lang": "vi"
   },
   {
-    "language": "zh",
+    "deck": "hsk-1",
+    "term": "名字",
+    "pronunciation": "míngzi",
+    "meaning": "tên",
+    "meaning_lang": "vi"
+  },
+  {
+    "deck": "hsk-1",
     "term": "哪",
-    "pronounce": "nǎ",
+    "pronunciation": "nǎ",
     "meaning": "nào",
-    "meaning_lang": "vi",
-    "meta": {
-      "level": 1,
-      "standard": "HSK 2.0"
-    }
+    "meaning_lang": "vi"
   },
   {
-    "language": "zh",
+    "deck": "hsk-1",
     "term": "哪儿",
-    "pronounce": "nǎr",
+    "pronunciation": "nǎr",
     "meaning": "ở đâu",
-    "meaning_lang": "vi",
-    "meta": {
-      "level": 1,
-      "standard": "HSK 2.0"
-    }
+    "meaning_lang": "vi"
   },
   {
-    "language": "zh",
+    "deck": "hsk-1",
     "term": "那",
-    "pronounce": "nà",
-    "meaning": "kia; đó",
-    "meaning_lang": "vi",
-    "meta": {
-      "level": 1,
-      "standard": "HSK 2.0"
-    }
+    "pronunciation": "nà",
+    "meaning": "đó, kia",
+    "meaning_lang": "vi"
   },
   {
-    "language": "zh",
+    "deck": "hsk-1",
+    "term": "那儿",
+    "pronunciation": "nàr",
+    "meaning": "ở đó",
+    "meaning_lang": "vi"
+  },
+  {
+    "deck": "hsk-1",
     "term": "呢",
-    "pronounce": "ne",
-    "meaning": "trợ từ nghi vấn/nhấn mạnh",
-    "meaning_lang": "vi",
-    "meta": {
-      "level": 1,
-      "standard": "HSK 2.0"
-    }
+    "pronunciation": "ne",
+    "meaning": "(trợ từ) còn ... thì sao",
+    "meaning_lang": "vi"
   },
   {
-    "language": "zh",
+    "deck": "hsk-1",
     "term": "能",
-    "pronounce": "néng",
-    "meaning": "có thể; có khả năng",
-    "meaning_lang": "vi",
-    "meta": {
-      "level": 1,
-      "standard": "HSK 2.0"
-    }
+    "pronunciation": "néng",
+    "meaning": "có thể",
+    "meaning_lang": "vi"
   },
   {
-    "language": "zh",
+    "deck": "hsk-1",
     "term": "你",
-    "pronounce": "nǐ",
+    "pronunciation": "nǐ",
     "meaning": "bạn",
-    "meaning_lang": "vi",
-    "meta": {
-      "level": 1,
-      "standard": "HSK 2.0"
-    }
+    "meaning_lang": "vi"
   },
   {
-    "language": "zh",
+    "deck": "hsk-1",
     "term": "年",
-    "pronounce": "nián",
+    "pronunciation": "nián",
     "meaning": "năm",
-    "meaning_lang": "vi",
-    "meta": {
-      "level": 1,
-      "standard": "HSK 2.0"
-    }
+    "meaning_lang": "vi"
   },
   {
-    "language": "zh",
+    "deck": "hsk-1",
     "term": "女儿",
-    "pronounce": "nǚ ér",
+    "pronunciation": "nǚ'ér",
     "meaning": "con gái",
-    "meaning_lang": "vi",
-    "meta": {
-      "level": 1,
-      "standard": "HSK 2.0"
-    }
+    "meaning_lang": "vi"
   },
   {
-    "language": "zh",
+    "deck": "hsk-1",
     "term": "朋友",
-    "pronounce": "péng you",
-    "meaning": "bạn bè; bạn",
-    "meaning_lang": "vi",
-    "meta": {
-      "level": 1,
-      "standard": "HSK 2.0"
-    }
+    "pronunciation": "péngyou",
+    "meaning": "bạn bè",
+    "meaning_lang": "vi"
   },
   {
-    "language": "zh",
+    "deck": "hsk-1",
     "term": "漂亮",
-    "pronounce": "piào liang",
-    "meaning": "đẹp; xinh",
-    "meaning_lang": "vi",
-    "meta": {
-      "level": 1,
-      "standard": "HSK 2.0"
-    }
+    "pronunciation": "piàoliang",
+    "meaning": "đẹp",
+    "meaning_lang": "vi"
   },
   {
-    "language": "zh",
+    "deck": "hsk-1",
     "term": "苹果",
-    "pronounce": "píng guǒ",
+    "pronunciation": "píngguǒ",
     "meaning": "táo",
-    "meaning_lang": "vi",
-    "meta": {
-      "level": 1,
-      "standard": "HSK 2.0"
-    }
+    "meaning_lang": "vi"
   },
   {
-    "language": "zh",
+    "deck": "hsk-1",
     "term": "七",
-    "pronounce": "qī",
+    "pronunciation": "qī",
     "meaning": "bảy",
-    "meaning_lang": "vi",
-    "meta": {
-      "level": 1,
-      "standard": "HSK 2.0"
-    }
+    "meaning_lang": "vi"
   },
   {
-    "language": "zh",
+    "deck": "hsk-1",
     "term": "前面",
-    "pronounce": "qián mian",
-    "meaning": "phía trước; đằng trước",
-    "meaning_lang": "vi",
-    "meta": {
-      "level": 1,
-      "standard": "HSK 2.0"
-    }
+    "pronunciation": "qiánmian",
+    "meaning": "phía trước",
+    "meaning_lang": "vi"
   },
   {
-    "language": "zh",
+    "deck": "hsk-1",
     "term": "钱",
-    "pronounce": "qián",
+    "pronunciation": "qián",
     "meaning": "tiền",
-    "meaning_lang": "vi",
-    "meta": {
-      "level": 1,
-      "standard": "HSK 2.0"
-    }
+    "meaning_lang": "vi"
   },
   {
-    "language": "zh",
+    "deck": "hsk-1",
     "term": "请",
-    "pronounce": "qǐng",
-    "meaning": "mời; xin; vui lòng",
-    "meaning_lang": "vi",
-    "meta": {
-      "level": 1,
-      "standard": "HSK 2.0"
-    }
+    "pronunciation": "qǐng",
+    "meaning": "mời, xin",
+    "meaning_lang": "vi"
   },
   {
-    "language": "zh",
+    "deck": "hsk-1",
     "term": "去",
-    "pronounce": "qù",
+    "pronunciation": "qù",
     "meaning": "đi",
-    "meaning_lang": "vi",
-    "meta": {
-      "level": 1,
-      "standard": "HSK 2.0"
-    }
+    "meaning_lang": "vi"
   },
   {
-    "language": "zh",
+    "deck": "hsk-1",
     "term": "热",
-    "pronounce": "rè",
+    "pronunciation": "rè",
     "meaning": "nóng",
-    "meaning_lang": "vi",
-    "meta": {
-      "level": 1,
-      "standard": "HSK 2.0"
-    }
+    "meaning_lang": "vi"
   },
   {
-    "language": "zh",
+    "deck": "hsk-1",
     "term": "人",
-    "pronounce": "rén",
+    "pronunciation": "rén",
     "meaning": "người",
-    "meaning_lang": "vi",
-    "meta": {
-      "level": 1,
-      "standard": "HSK 2.0"
-    }
+    "meaning_lang": "vi"
   },
   {
-    "language": "zh",
+    "deck": "hsk-1",
     "term": "认识",
-    "pronounce": "rèn shi",
-    "meaning": "quen; biết (ai đó)",
-    "meaning_lang": "vi",
-    "meta": {
-      "level": 1,
-      "standard": "HSK 2.0"
-    }
+    "pronunciation": "rènshi",
+    "meaning": "quen biết",
+    "meaning_lang": "vi"
   },
   {
-    "language": "zh",
+    "deck": "hsk-1",
+    "term": "日",
+    "pronunciation": "rì",
+    "meaning": "ngày",
+    "meaning_lang": "vi"
+  },
+  {
+    "deck": "hsk-1",
     "term": "三",
-    "pronounce": "sān",
+    "pronunciation": "sān",
     "meaning": "ba",
-    "meaning_lang": "vi",
-    "meta": {
-      "level": 1,
-      "standard": "HSK 2.0"
-    }
+    "meaning_lang": "vi"
   },
   {
-    "language": "zh",
+    "deck": "hsk-1",
     "term": "商店",
-    "pronounce": "shāng diàn",
+    "pronunciation": "shāngdiàn",
     "meaning": "cửa hàng",
-    "meaning_lang": "vi",
-    "meta": {
-      "level": 1,
-      "standard": "HSK 2.0"
-    }
+    "meaning_lang": "vi"
   },
   {
-    "language": "zh",
+    "deck": "hsk-1",
     "term": "上",
-    "pronounce": "shàng",
-    "meaning": "trên; lên; đi học/đi làm",
-    "meaning_lang": "vi",
-    "meta": {
-      "level": 1,
-      "standard": "HSK 2.0"
-    }
+    "pronunciation": "shàng",
+    "meaning": "trên",
+    "meaning_lang": "vi"
   },
   {
-    "language": "zh",
+    "deck": "hsk-1",
     "term": "上午",
-    "pronounce": "shàng wǔ",
+    "pronunciation": "shàngwǔ",
     "meaning": "buổi sáng",
-    "meaning_lang": "vi",
-    "meta": {
-      "level": 1,
-      "standard": "HSK 2.0"
-    }
+    "meaning_lang": "vi"
   },
   {
-    "language": "zh",
+    "deck": "hsk-1",
     "term": "少",
-    "pronounce": "shǎo",
+    "pronunciation": "shǎo",
     "meaning": "ít",
-    "meaning_lang": "vi",
-    "meta": {
-      "level": 1,
-      "standard": "HSK 2.0"
-    }
+    "meaning_lang": "vi"
   },
   {
-    "language": "zh",
+    "deck": "hsk-1",
     "term": "谁",
-    "pronounce": "shéi",
+    "pronunciation": "shéi",
     "meaning": "ai",
-    "meaning_lang": "vi",
-    "meta": {
-      "level": 1,
-      "standard": "HSK 2.0"
-    }
+    "meaning_lang": "vi"
   },
   {
-    "language": "zh",
+    "deck": "hsk-1",
     "term": "什么",
-    "pronounce": "shén me",
-    "meaning": "cái gì; gì",
-    "meaning_lang": "vi",
-    "meta": {
-      "level": 1,
-      "standard": "HSK 2.0"
-    }
+    "pronunciation": "shénme",
+    "meaning": "cái gì",
+    "meaning_lang": "vi"
   },
   {
-    "language": "zh",
+    "deck": "hsk-1",
     "term": "十",
-    "pronounce": "shí",
+    "pronunciation": "shí",
     "meaning": "mười",
-    "meaning_lang": "vi",
-    "meta": {
-      "level": 1,
-      "standard": "HSK 2.0"
-    }
+    "meaning_lang": "vi"
   },
   {
-    "language": "zh",
+    "deck": "hsk-1",
     "term": "时候",
-    "pronounce": "shí hou",
-    "meaning": "thời gian; lúc",
-    "meaning_lang": "vi",
-    "meta": {
-      "level": 1,
-      "standard": "HSK 2.0"
-    }
+    "pronunciation": "shíhou",
+    "meaning": "lúc, khi",
+    "meaning_lang": "vi"
   },
   {
-    "language": "zh",
+    "deck": "hsk-1",
     "term": "是",
-    "pronounce": "shì",
+    "pronunciation": "shì",
     "meaning": "là",
-    "meaning_lang": "vi",
-    "meta": {
-      "level": 1,
-      "standard": "HSK 2.0"
-    }
+    "meaning_lang": "vi"
   },
   {
-    "language": "zh",
+    "deck": "hsk-1",
     "term": "书",
-    "pronounce": "shū",
+    "pronunciation": "shū",
     "meaning": "sách",
-    "meaning_lang": "vi",
-    "meta": {
-      "level": 1,
-      "standard": "HSK 2.0"
-    }
+    "meaning_lang": "vi"
   },
   {
-    "language": "zh",
+    "deck": "hsk-1",
     "term": "水",
-    "pronounce": "shuǐ",
+    "pronunciation": "shuǐ",
     "meaning": "nước",
-    "meaning_lang": "vi",
-    "meta": {
-      "level": 1,
-      "standard": "HSK 2.0"
-    }
+    "meaning_lang": "vi"
   },
   {
-    "language": "zh",
+    "deck": "hsk-1",
     "term": "水果",
-    "pronounce": "shuǐ guǒ",
-    "meaning": "trái cây; hoa quả",
-    "meaning_lang": "vi",
-    "meta": {
-      "level": 1,
-      "standard": "HSK 2.0"
-    }
+    "pronunciation": "shuǐguǒ",
+    "meaning": "trái cây",
+    "meaning_lang": "vi"
   },
   {
-    "language": "zh",
+    "deck": "hsk-1",
     "term": "睡觉",
-    "pronounce": "shuì jiào",
+    "pronunciation": "shuìjiào",
     "meaning": "ngủ",
-    "meaning_lang": "vi",
-    "meta": {
-      "level": 1,
-      "standard": "HSK 2.0"
-    }
+    "meaning_lang": "vi"
   },
   {
-    "language": "zh",
-    "term": "说",
-    "pronounce": "shuō",
-    "meaning": "nói",
-    "meaning_lang": "vi",
-    "meta": {
-      "level": 1,
-      "standard": "HSK 2.0"
-    }
+    "deck": "hsk-1",
+    "term": "说话",
+    "pronunciation": "shuōhuà",
+    "meaning": "nói chuyện",
+    "meaning_lang": "vi"
   },
   {
-    "language": "zh",
+    "deck": "hsk-1",
     "term": "四",
-    "pronounce": "sì",
+    "pronunciation": "sì",
     "meaning": "bốn",
-    "meaning_lang": "vi",
-    "meta": {
-      "level": 1,
-      "standard": "HSK 2.0"
-    }
+    "meaning_lang": "vi"
   },
   {
-    "language": "zh",
+    "deck": "hsk-1",
     "term": "岁",
-    "pronounce": "suì",
+    "pronunciation": "suì",
     "meaning": "tuổi",
-    "meaning_lang": "vi",
-    "meta": {
-      "level": 1,
-      "standard": "HSK 2.0"
-    }
+    "meaning_lang": "vi"
   },
   {
-    "language": "zh",
-    "term": "他",
-    "pronounce": "tā",
-    "meaning": "anh ấy; ông ấy",
-    "meaning_lang": "vi",
-    "meta": {
-      "level": 1,
-      "standard": "HSK 2.0"
-    }
-  },
-  {
-    "language": "zh",
+    "deck": "hsk-1",
     "term": "她",
-    "pronounce": "tā",
-    "meaning": "cô ấy; chị ấy",
-    "meaning_lang": "vi",
-    "meta": {
-      "level": 1,
-      "standard": "HSK 2.0"
-    }
+    "pronunciation": "tā",
+    "meaning": "cô ấy",
+    "meaning_lang": "vi"
   },
   {
-    "language": "zh",
+    "deck": "hsk-1",
+    "term": "他",
+    "pronunciation": "tā",
+    "meaning": "anh ấy",
+    "meaning_lang": "vi"
+  },
+  {
+    "deck": "hsk-1",
     "term": "太",
-    "pronounce": "tài",
-    "meaning": "quá; rất",
-    "meaning_lang": "vi",
-    "meta": {
-      "level": 1,
-      "standard": "HSK 2.0"
-    }
+    "pronunciation": "tài",
+    "meaning": "quá",
+    "meaning_lang": "vi"
   },
   {
-    "language": "zh",
+    "deck": "hsk-1",
     "term": "天气",
-    "pronounce": "tiān qì",
+    "pronunciation": "tiānqì",
     "meaning": "thời tiết",
-    "meaning_lang": "vi",
-    "meta": {
-      "level": 1,
-      "standard": "HSK 2.0"
-    }
+    "meaning_lang": "vi"
   },
   {
-    "language": "zh",
+    "deck": "hsk-1",
     "term": "听",
-    "pronounce": "tīng",
+    "pronunciation": "tīng",
     "meaning": "nghe",
-    "meaning_lang": "vi",
-    "meta": {
-      "level": 1,
-      "standard": "HSK 2.0"
-    }
+    "meaning_lang": "vi"
   },
   {
-    "language": "zh",
+    "deck": "hsk-1",
     "term": "同学",
-    "pronounce": "tóng xué",
+    "pronunciation": "tóngxué",
     "meaning": "bạn học",
-    "meaning_lang": "vi",
-    "meta": {
-      "level": 1,
-      "standard": "HSK 2.0"
-    }
+    "meaning_lang": "vi"
   },
   {
-    "language": "zh",
+    "deck": "hsk-1",
     "term": "喂",
-    "pronounce": "wèi",
-    "meaning": "a-lô (khi nghe điện thoại)",
-    "meaning_lang": "vi",
-    "meta": {
-      "level": 1,
-      "standard": "HSK 2.0"
-    }
+    "pronunciation": "wèi",
+    "meaning": "alô",
+    "meaning_lang": "vi"
   },
   {
-    "language": "zh",
+    "deck": "hsk-1",
     "term": "我",
-    "pronounce": "wǒ",
-    "meaning": "tôi; mình",
-    "meaning_lang": "vi",
-    "meta": {
-      "level": 1,
-      "standard": "HSK 2.0"
-    }
+    "pronunciation": "wǒ",
+    "meaning": "tôi",
+    "meaning_lang": "vi"
   },
   {
-    "language": "zh",
+    "deck": "hsk-1",
     "term": "我们",
-    "pronounce": "wǒ men",
-    "meaning": "chúng tôi; chúng ta",
-    "meaning_lang": "vi",
-    "meta": {
-      "level": 1,
-      "standard": "HSK 2.0"
-    }
+    "pronunciation": "wǒmen",
+    "meaning": "chúng tôi",
+    "meaning_lang": "vi"
   },
   {
-    "language": "zh",
+    "deck": "hsk-1",
     "term": "五",
-    "pronounce": "wǔ",
-    "meaning": "năm",
-    "meaning_lang": "vi",
-    "meta": {
-      "level": 1,
-      "standard": "HSK 2.0"
-    }
+    "pronunciation": "wǔ",
+    "meaning": "năm (số 5)",
+    "meaning_lang": "vi"
   },
   {
-    "language": "zh",
+    "deck": "hsk-1",
     "term": "喜欢",
-    "pronounce": "xǐ huan",
+    "pronunciation": "xǐhuan",
     "meaning": "thích",
-    "meaning_lang": "vi",
-    "meta": {
-      "level": 1,
-      "standard": "HSK 2.0"
-    }
+    "meaning_lang": "vi"
   },
   {
-    "language": "zh",
+    "deck": "hsk-1",
     "term": "下",
-    "pronounce": "xià",
-    "meaning": "dưới; xuống; tiếp theo",
-    "meaning_lang": "vi",
-    "meta": {
-      "level": 1,
-      "standard": "HSK 2.0"
-    }
+    "pronunciation": "xià",
+    "meaning": "dưới",
+    "meaning_lang": "vi"
   },
   {
-    "language": "zh",
+    "deck": "hsk-1",
     "term": "下午",
-    "pronounce": "xià wǔ",
+    "pronunciation": "xiàwǔ",
     "meaning": "buổi chiều",
-    "meaning_lang": "vi",
-    "meta": {
-      "level": 1,
-      "standard": "HSK 2.0"
-    }
+    "meaning_lang": "vi"
   },
   {
-    "language": "zh",
+    "deck": "hsk-1",
     "term": "下雨",
-    "pronounce": "xià yǔ",
-    "meaning": "mưa; trời mưa",
-    "meaning_lang": "vi",
-    "meta": {
-      "level": 1,
-      "standard": "HSK 2.0"
-    }
+    "pronunciation": "xiàyǔ",
+    "meaning": "trời mưa",
+    "meaning_lang": "vi"
   },
   {
-    "language": "zh",
+    "deck": "hsk-1",
     "term": "先生",
-    "pronounce": "xiān sheng",
-    "meaning": "ông; ngài; anh",
-    "meaning_lang": "vi",
-    "meta": {
-      "level": 1,
-      "standard": "HSK 2.0"
-    }
+    "pronunciation": "xiānsheng",
+    "meaning": "ông, ngài",
+    "meaning_lang": "vi"
   },
   {
-    "language": "zh",
+    "deck": "hsk-1",
     "term": "现在",
-    "pronounce": "xiàn zài",
-    "meaning": "bây giờ; hiện tại",
-    "meaning_lang": "vi",
-    "meta": {
-      "level": 1,
-      "standard": "HSK 2.0"
-    }
+    "pronunciation": "xiànzài",
+    "meaning": "bây giờ",
+    "meaning_lang": "vi"
   },
   {
-    "language": "zh",
+    "deck": "hsk-1",
     "term": "想",
-    "pronounce": "xiǎng",
-    "meaning": "muốn; nghĩ",
-    "meaning_lang": "vi",
-    "meta": {
-      "level": 1,
-      "standard": "HSK 2.0"
-    }
+    "pronunciation": "xiǎng",
+    "meaning": "muốn, nghĩ",
+    "meaning_lang": "vi"
   },
   {
-    "language": "zh",
+    "deck": "hsk-1",
     "term": "小",
-    "pronounce": "xiǎo",
-    "meaning": "nhỏ; bé",
-    "meaning_lang": "vi",
-    "meta": {
-      "level": 1,
-      "standard": "HSK 2.0"
-    }
+    "pronunciation": "xiǎo",
+    "meaning": "nhỏ",
+    "meaning_lang": "vi"
   },
   {
-    "language": "zh",
+    "deck": "hsk-1",
     "term": "小姐",
-    "pronounce": "xiǎo jie",
-    "meaning": "cô; tiểu thư",
-    "meaning_lang": "vi",
-    "meta": {
-      "level": 1,
-      "standard": "HSK 2.0"
-    }
+    "pronunciation": "xiǎojiě",
+    "meaning": "cô, tiểu thư",
+    "meaning_lang": "vi"
   },
   {
-    "language": "zh",
+    "deck": "hsk-1",
     "term": "些",
-    "pronounce": "xiē",
-    "meaning": "một vài; một ít",
-    "meaning_lang": "vi",
-    "meta": {
-      "level": 1,
-      "standard": "HSK 2.0"
-    }
+    "pronunciation": "xiē",
+    "meaning": "một vài",
+    "meaning_lang": "vi"
   },
   {
-    "language": "zh",
+    "deck": "hsk-1",
     "term": "写",
-    "pronounce": "xiě",
+    "pronunciation": "xiě",
     "meaning": "viết",
-    "meaning_lang": "vi",
-    "meta": {
-      "level": 1,
-      "standard": "HSK 2.0"
-    }
+    "meaning_lang": "vi"
   },
   {
-    "language": "zh",
+    "deck": "hsk-1",
     "term": "谢谢",
-    "pronounce": "xiè xie",
+    "pronunciation": "xièxie",
     "meaning": "cảm ơn",
-    "meaning_lang": "vi",
-    "meta": {
-      "level": 1,
-      "standard": "HSK 2.0"
-    }
+    "meaning_lang": "vi"
   },
   {
-    "language": "zh",
+    "deck": "hsk-1",
     "term": "星期",
-    "pronounce": "xīng qī",
-    "meaning": "tuần; thứ (trong tuần)",
-    "meaning_lang": "vi",
-    "meta": {
-      "level": 1,
-      "standard": "HSK 2.0"
-    }
+    "pronunciation": "xīngqī",
+    "meaning": "tuần, thứ",
+    "meaning_lang": "vi"
   },
   {
-    "language": "zh",
+    "deck": "hsk-1",
     "term": "学生",
-    "pronounce": "xué sheng",
-    "meaning": "học sinh; sinh viên",
-    "meaning_lang": "vi",
-    "meta": {
-      "level": 1,
-      "standard": "HSK 2.0"
-    }
+    "pronunciation": "xuésheng",
+    "meaning": "học sinh",
+    "meaning_lang": "vi"
   },
   {
-    "language": "zh",
+    "deck": "hsk-1",
     "term": "学习",
-    "pronounce": "xué xí",
-    "meaning": "học; học tập",
-    "meaning_lang": "vi",
-    "meta": {
-      "level": 1,
-      "standard": "HSK 2.0"
-    }
+    "pronunciation": "xuéxí",
+    "meaning": "học tập",
+    "meaning_lang": "vi"
   },
   {
-    "language": "zh",
+    "deck": "hsk-1",
     "term": "学校",
-    "pronounce": "xué xiào",
+    "pronunciation": "xuéxiào",
     "meaning": "trường học",
-    "meaning_lang": "vi",
-    "meta": {
-      "level": 1,
-      "standard": "HSK 2.0"
-    }
+    "meaning_lang": "vi"
   },
   {
-    "language": "zh",
+    "deck": "hsk-1",
     "term": "一",
-    "pronounce": "yī",
+    "pronunciation": "yī",
     "meaning": "một",
-    "meaning_lang": "vi",
-    "meta": {
-      "level": 1,
-      "standard": "HSK 2.0"
-    }
+    "meaning_lang": "vi"
   },
   {
-    "language": "zh",
-    "term": "一点儿",
-    "pronounce": "yì diǎnr",
-    "meaning": "một chút; một ít",
-    "meaning_lang": "vi",
-    "meta": {
-      "level": 1,
-      "standard": "HSK 2.0"
-    }
-  },
-  {
-    "language": "zh",
+    "deck": "hsk-1",
     "term": "衣服",
-    "pronounce": "yī fu",
+    "pronunciation": "yīfu",
     "meaning": "quần áo",
-    "meaning_lang": "vi",
-    "meta": {
-      "level": 1,
-      "standard": "HSK 2.0"
-    }
+    "meaning_lang": "vi"
   },
   {
-    "language": "zh",
+    "deck": "hsk-1",
     "term": "医生",
-    "pronounce": "yī shēng",
+    "pronunciation": "yīshēng",
     "meaning": "bác sĩ",
-    "meaning_lang": "vi",
-    "meta": {
-      "level": 1,
-      "standard": "HSK 2.0"
-    }
+    "meaning_lang": "vi"
   },
   {
-    "language": "zh",
+    "deck": "hsk-1",
     "term": "医院",
-    "pronounce": "yī yuàn",
+    "pronunciation": "yīyuàn",
     "meaning": "bệnh viện",
-    "meaning_lang": "vi",
-    "meta": {
-      "level": 1,
-      "standard": "HSK 2.0"
-    }
+    "meaning_lang": "vi"
   },
   {
-    "language": "zh",
+    "deck": "hsk-1",
     "term": "椅子",
-    "pronounce": "yǐ zi",
-    "meaning": "ghế",
-    "meaning_lang": "vi",
-    "meta": {
-      "level": 1,
-      "standard": "HSK 2.0"
-    }
+    "pronunciation": "yǐzi",
+    "meaning": "cái ghế",
+    "meaning_lang": "vi"
   },
   {
-    "language": "zh",
+    "deck": "hsk-1",
     "term": "有",
-    "pronounce": "yǒu",
+    "pronunciation": "yǒu",
     "meaning": "có",
-    "meaning_lang": "vi",
-    "meta": {
-      "level": 1,
-      "standard": "HSK 2.0"
-    }
+    "meaning_lang": "vi"
   },
   {
-    "language": "zh",
+    "deck": "hsk-1",
     "term": "月",
-    "pronounce": "yuè",
-    "meaning": "tháng; mặt trăng",
-    "meaning_lang": "vi",
-    "meta": {
-      "level": 1,
-      "standard": "HSK 2.0"
-    }
+    "pronunciation": "yuè",
+    "meaning": "tháng",
+    "meaning_lang": "vi"
   },
   {
-    "language": "zh",
-    "term": "再见",
-    "pronounce": "zài jiàn",
-    "meaning": "tạm biệt; hẹn gặp lại",
-    "meaning_lang": "vi",
-    "meta": {
-      "level": 1,
-      "standard": "HSK 2.0"
-    }
-  },
-  {
-    "language": "zh",
+    "deck": "hsk-1",
     "term": "在",
-    "pronounce": "zài",
-    "meaning": "ở; tại; đang",
-    "meaning_lang": "vi",
-    "meta": {
-      "level": 1,
-      "standard": "HSK 2.0"
-    }
+    "pronunciation": "zài",
+    "meaning": "ở, tại",
+    "meaning_lang": "vi"
   },
   {
-    "language": "zh",
+    "deck": "hsk-1",
+    "term": "再见",
+    "pronunciation": "zàijiàn",
+    "meaning": "tạm biệt",
+    "meaning_lang": "vi"
+  },
+  {
+    "deck": "hsk-1",
     "term": "怎么",
-    "pronounce": "zěn me",
-    "meaning": "như thế nào; làm sao",
-    "meaning_lang": "vi",
-    "meta": {
-      "level": 1,
-      "standard": "HSK 2.0"
-    }
+    "pronunciation": "zěnme",
+    "meaning": "thế nào, sao",
+    "meaning_lang": "vi"
   },
   {
-    "language": "zh",
+    "deck": "hsk-1",
     "term": "怎么样",
-    "pronounce": "zěn me yàng",
-    "meaning": "thế nào; như thế nào",
-    "meaning_lang": "vi",
-    "meta": {
-      "level": 1,
-      "standard": "HSK 2.0"
-    }
+    "pronunciation": "zěnmeyàng",
+    "meaning": "như thế nào",
+    "meaning_lang": "vi"
   },
   {
-    "language": "zh",
+    "deck": "hsk-1",
     "term": "这",
-    "pronounce": "zhè",
-    "meaning": "này; đây",
-    "meaning_lang": "vi",
-    "meta": {
-      "level": 1,
-      "standard": "HSK 2.0"
-    }
+    "pronunciation": "zhè",
+    "meaning": "này, đây",
+    "meaning_lang": "vi"
   },
   {
-    "language": "zh",
+    "deck": "hsk-1",
+    "term": "这儿",
+    "pronunciation": "zhèr",
+    "meaning": "ở đây",
+    "meaning_lang": "vi"
+  },
+  {
+    "deck": "hsk-1",
     "term": "中国",
-    "pronounce": "Zhōng guó",
+    "pronunciation": "Zhōngguó",
     "meaning": "Trung Quốc",
-    "meaning_lang": "vi",
-    "meta": {
-      "level": 1,
-      "standard": "HSK 2.0"
-    }
+    "meaning_lang": "vi"
   },
   {
-    "language": "zh",
+    "deck": "hsk-1",
     "term": "中午",
-    "pronounce": "zhōng wǔ",
+    "pronunciation": "zhōngwǔ",
     "meaning": "buổi trưa",
-    "meaning_lang": "vi",
-    "meta": {
-      "level": 1,
-      "standard": "HSK 2.0"
-    }
+    "meaning_lang": "vi"
   },
   {
-    "language": "zh",
+    "deck": "hsk-1",
     "term": "住",
-    "pronounce": "zhù",
-    "meaning": "sống; ở; lưu trú",
-    "meaning_lang": "vi",
-    "meta": {
-      "level": 1,
-      "standard": "HSK 2.0"
-    }
+    "pronunciation": "zhù",
+    "meaning": "ở, sống",
+    "meaning_lang": "vi"
   },
   {
-    "language": "zh",
+    "deck": "hsk-1",
     "term": "桌子",
-    "pronounce": "zhuō zi",
-    "meaning": "bàn",
-    "meaning_lang": "vi",
-    "meta": {
-      "level": 1,
-      "standard": "HSK 2.0"
-    }
+    "pronunciation": "zhuōzi",
+    "meaning": "cái bàn",
+    "meaning_lang": "vi"
   },
   {
-    "language": "zh",
+    "deck": "hsk-1",
     "term": "字",
-    "pronounce": "zì",
-    "meaning": "chữ; ký tự",
-    "meaning_lang": "vi",
-    "meta": {
-      "level": 1,
-      "standard": "HSK 2.0"
-    }
+    "pronunciation": "zì",
+    "meaning": "chữ",
+    "meaning_lang": "vi"
   },
   {
-    "language": "zh",
+    "deck": "hsk-1",
     "term": "昨天",
-    "pronounce": "zuó tiān",
+    "pronunciation": "zuótiān",
     "meaning": "hôm qua",
-    "meaning_lang": "vi",
-    "meta": {
-      "level": 1,
-      "standard": "HSK 2.0"
-    }
+    "meaning_lang": "vi"
   },
   {
-    "language": "zh",
+    "deck": "hsk-1",
     "term": "坐",
-    "pronounce": "zuò",
+    "pronunciation": "zuò",
     "meaning": "ngồi",
-    "meaning_lang": "vi",
-    "meta": {
-      "level": 1,
-      "standard": "HSK 2.0"
-    }
+    "meaning_lang": "vi"
   },
   {
-    "language": "zh",
+    "deck": "hsk-1",
     "term": "做",
-    "pronounce": "zuò",
+    "pronunciation": "zuò",
     "meaning": "làm",
-    "meaning_lang": "vi",
-    "meta": {
-      "level": 1,
-      "standard": "HSK 2.0"
-    }
-  },
-  {
-    "language": "zh",
-    "term": "号",
-    "pronounce": "hào",
-    "meaning": "số; ngày (trong tháng)",
-    "meaning_lang": "vi",
-    "meta": {
-      "level": 1,
-      "standard": "HSK 2.0"
-    }
+    "meaning_lang": "vi"
   }
 ]
