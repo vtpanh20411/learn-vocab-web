@@ -24,6 +24,15 @@ export default function StudyScreen({ language }: { language: Language }) {
       <div style={panel}>
         <h2>{s.total === 0 ? t.emptyQueue : t.doneTitle}</h2>
         {s.total > 0 && <p>{t.doneText(s.completed)}</p>}
+        {s.noMoreNew && <p role="status">{t.noMoreNewWords}</p>}
+        <button
+          type="button"
+          onClick={() => void s.loadMore()}
+          disabled={s.loadingMore}
+          style={{ marginTop: 12, padding: '10px 16px', fontSize: 16 }}
+        >
+          {s.loadingMore ? t.loading : t.learnMoreWords(s.newPerDay)}
+        </button>
       </div>
     );
   }

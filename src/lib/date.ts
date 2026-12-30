@@ -8,6 +8,12 @@ export function localToday(now: Date = new Date()): DateString {
   return `${y}-${m}-${d}`;
 }
 
+export function addDays(day: DateString, amount: number): DateString {
+  const date = new Date(`${day}T00:00:00Z`);
+  date.setUTCDate(date.getUTCDate() + amount);
+  return date.toISOString().slice(0, 10);
+}
+
 /** ISO timestamp (UTC) of local midnight at the start of `day`. */
 export function startOfLocalDayIso(day: DateString): string {
   return new Date(`${day}T00:00:00`).toISOString();
