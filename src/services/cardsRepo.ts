@@ -45,6 +45,10 @@ export interface Deck {
   levelRank: number;
   /** True when the current user has started this deck. */
   started: boolean;
+  /** New words per day for this deck (null if the deck is not started). */
+  newPerDay: number | null;
+  /** A paused deck adds no new words, but its words are still reviewed. */
+  paused: boolean;
 }
 
 export interface Item {
@@ -211,30 +215,69 @@ export async function listDecks(languageCode: string): Promise<Deck[]> {
       .eq('language_code', languageCode)
       .order('sort_order')
       .order('level_rank'),
-    supabase.from('user_decks').select('deck_id'),
+    supabase.from('user_decks').select('deck_id, new_per_day, paused'),
   ]);
   if (decks.error) fail('listDecks', decks.error);
   if (started.error) fail('listDecks (started)', started.error);
 
-  const startedIds = new Set((started.data as any[]).map((r) => r.deck_id as string));
-  return (decks.data as any[]).map((r) => ({
-    id: r.id,
-    languageCode: r.language_code,
-    slug: r.slug,
-    name: r.name,
-    standard: r.standard,
-    levelCode: r.level_code,
-    levelRank: r.level_rank,
-    started: startedIds.has(r.id),
-  }));
+  const startedById = new Map((started.data as any[]).map((r) => [r.deck_id as string, r]));
+  return (decks.data as any[]).map((r) => {
+    const mine = startedById.get(r.id);
+    return {
+      id: r.id,
+      languageCode: r.language_code,
+      slug: r.slug,
+      name: r.name,
+      standard: r.standard,
+      levelCode: r.level_code,
+      levelRank: r.level_rank,
+      started: mine !== undefined,
+      newPerDay: mine ? Number(mine.new_per_day) : null,
+      paused: mine ? Boolean(mine.paused) : false,
+    };
+  });
 }
 
-/** Marks a deck as started so its words enter the daily queue. */
+/** Marks a deck as started. Its daily amount begins at the user's default. */
 export async function startDeck(deckId: string): Promise<void> {
+  const settings = await getSettings();
   const { error } = await supabase
     .from('user_decks')
-    .upsert({ deck_id: deckId }, { onConflict: 'user_id,deck_id', ignoreDuplicates: true });
+    .upsert(
+      { deck_id: deckId, new_per_day: settings.newPerDay },
+      { onConflict: 'user_id,deck_id', ignoreDuplicates: true },
+    );
   if (error) fail('startDeck', error);
+}
+
+export interface DeckSettingsUpdate {
+  /** New words per day for this deck, 0 to 50. */
+  newPerDay?: number;
+  paused?: boolean;
+}
+
+/** Changes the daily amount and/or pause state of a deck the user started. */
+export async function updateDeckSettings(
+  deckId: string,
+  update: DeckSettingsUpdate,
+): Promise<void> {
+  const row: Record<string, number | boolean> = {};
+  if (update.newPerDay !== undefined) {
+    if (!Number.isInteger(update.newPerDay) || update.newPerDay < 0 || update.newPerDay > 50) {
+      throw new Error('New words per day must be a whole number from 0 to 50.');
+    }
+    row.new_per_day = update.newPerDay;
+  }
+  if (update.paused !== undefined) row.paused = update.paused;
+  if (Object.keys(row).length === 0) return;
+
+  const { data, error } = await supabase
+    .from('user_decks')
+    .update(row)
+    .eq('deck_id', deckId)
+    .select('deck_id');
+  if (error) fail('updateDeckSettings', error);
+  if (!data || data.length !== 1) throw new Error('updateDeckSettings: deck is not started.');
 }
 
 /* ------------------------------------------------------------------ */
@@ -317,39 +360,46 @@ async function fetchOpenCards(languageCode: string, today: DateString): Promise<
   return (data as CardRow[]).map(toCard);
 }
 
-/** How many new words the user was introduced to today (local day). */
-async function countIntroducedToday(languageCode: string, today: DateString): Promise<number> {
-  const { count, error } = await supabase
-    .from('cards')
-    .select('item_id, items!inner(language_code)', { count: 'exact', head: true })
-    .eq('items.language_code', languageCode)
-    .gte('introduced_at', startOfLocalDayIso(today));
-  if (error) fail('countIntroducedToday', error);
-  return count ?? 0;
+/** A new word chosen for the user, and the deck that is teaching it. */
+export interface PlannedItem {
+  itemId: string;
+  deckId: string;
 }
 
-/** Next words to teach, from the decks the user started (see migration 0002). */
-async function fetchUnseenItemIds(languageCode: string, limit: number): Promise<string[]> {
-  if (limit <= 0) return [];
-  const { data, error } = await supabase.rpc('unseen_items', {
+/**
+ * Asks the database which new words to teach (see migration 0004).
+ * With `extra` = 0 it returns today's remaining amount for every started,
+ * unpaused deck. With `extra` > 0 it returns that many extra words, deck by deck.
+ */
+export async function planNewItems(
+  languageCode: string,
+  today: DateString,
+  extra = 0,
+): Promise<PlannedItem[]> {
+  const { data, error } = await supabase.rpc('plan_new_items', {
     p_language: languageCode,
-    p_limit: limit,
+    p_day_start: startOfLocalDayIso(today),
+    p_extra: extra,
   });
-  if (error) fail('fetchUnseenItemIds', error);
-  return (data as { item_id: string }[]).map((r) => r.item_id);
+  if (error) fail('planNewItems', error);
+  return (data as { item_id: string; deck_id: string }[]).map((r) => ({
+    itemId: r.item_id,
+    deckId: r.deck_id,
+  }));
 }
 
 /** Creates card rows for words the user is seeing for the first time. */
-async function introduceItems(itemIds: string[], today: DateString): Promise<void> {
-  if (itemIds.length === 0) return;
-  const rows = itemIds.map((id) => {
-    const card = createCard(id, today);
+export async function introduceItems(planned: PlannedItem[], today: DateString): Promise<void> {
+  if (planned.length === 0) return;
+  const rows = planned.map(({ itemId, deckId }) => {
+    const card = createCard(itemId, today);
     return {
       item_id: card.itemId,
       box: card.box,
       reps: card.reps,
       lapses: card.lapses,
       due_date: card.dueDate,
+      introduced_deck_id: deckId,
     };
   });
   const { error } = await supabase
@@ -375,28 +425,25 @@ export async function loadTodaySession(
     forwardRatio: settings.forwardRatio,
   };
 
-  const [openCards, introducedToday] = await Promise.all([
-    fetchOpenCards(languageCode, today),
-    countIntroducedToday(languageCode, today),
-  ]);
-
-  const quota = Math.max(0, config.newPerDay - introducedToday);
-  const unseenItemIds = await fetchUnseenItemIds(languageCode, quota);
+  const openCards = await fetchOpenCards(languageCode, today);
+  const planned = await planNewItems(languageCode, today);
 
   const { queue, introduce } = buildQueue({
     cards: openCards,
-    unseenItemIds,
-    newIntroducedToday: introducedToday,
+    unseenItemIds: planned.map((p) => p.itemId),
+    newIntroducedToday: 0,
+    newQuota: planned.length, // the database already applied each deck's daily amount
     today,
     config,
     rng,
   });
 
-  await introduceItems(introduce, today);
+  const introduced = planned.filter((p) => introduce.includes(p.itemId));
+  await introduceItems(introduced, today);
 
   const cards: Record<string, CardState> = {};
   for (const card of openCards) cards[card.itemId] = card;
-  for (const id of introduce) cards[id] = createCard(id, today);
+  for (const p of introduced) cards[p.itemId] = createCard(p.itemId, today);
 
   const items = await getItems(queue.map((q) => q.itemId));
   return { queue, items, cards, config };

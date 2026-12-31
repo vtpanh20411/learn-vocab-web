@@ -68,6 +68,27 @@ describe('buildQueue', () => {
     expect(introduce).toEqual(['1', '2']);
   });
 
+  it('newQuota overrides the daily limit', () => {
+    const unseen = ['1', '2', '3', '4', '5', '6', '7'];
+    const more = buildQueue({
+      cards: [],
+      unseenItemIds: unseen,
+      newIntroducedToday: 5,
+      newQuota: 7,
+      today: TODAY,
+    });
+    expect(more.introduce).toEqual(unseen);
+
+    const none = buildQueue({
+      cards: [],
+      unseenItemIds: unseen,
+      newIntroducedToday: 0,
+      newQuota: 0,
+      today: TODAY,
+    });
+    expect(none.introduce).toEqual([]);
+  });
+
   it('adds nothing new when the quota is used up', () => {
     const { queue, introduce } = buildQueue({
       cards: [],

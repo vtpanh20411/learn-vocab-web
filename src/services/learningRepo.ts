@@ -1,6 +1,6 @@
 import { localToday } from '../lib/date';
 import { createCard, type CardState, type DateString } from '../core';
-import { getItems, type Item } from './cardsRepo';
+import { getItems, introduceItems, planNewItems, type Item } from './cardsRepo';
 import {
   transformLearningStats,
   type LearningStats,
@@ -16,6 +16,10 @@ export interface LoadMoreResult {
   cards: Record<string, CardState>;
 }
 
+/**
+ * Introduces up to `limit` extra new words right now, deck by deck in the order the
+ * user started them. Paused decks are skipped (see migration 0004).
+ */
 export async function loadMoreNew(
   languageCode: string,
   limit: number,
@@ -23,30 +27,12 @@ export async function loadMoreNew(
 ): Promise<LoadMoreResult> {
   if (limit <= 0) return { itemIds: [], items: {}, cards: {} };
 
-  const { data: unseen, error: unseenError } = await supabase.rpc('unseen_items', {
-    p_language: languageCode,
-    p_limit: limit,
-  });
-  if (unseenError) throw new Error(`loadMoreNew: ${unseenError.message}`);
+  const planned = await planNewItems(languageCode, today, limit);
+  if (planned.length === 0) return { itemIds: [], items: {}, cards: {} };
 
-  const itemIds = ((unseen ?? []) as Array<{ item_id: string }>).map((row) => row.item_id);
-  if (itemIds.length === 0) return { itemIds: [], items: {}, cards: {} };
+  await introduceItems(planned, today);
 
-  const cards = itemIds.map((itemId) => {
-    const card = createCard(itemId, today);
-    return {
-      item_id: card.itemId,
-      box: card.box,
-      reps: card.reps,
-      lapses: card.lapses,
-      due_date: card.dueDate,
-    };
-  });
-  const { error: insertError } = await supabase
-    .from('cards')
-    .upsert(cards, { onConflict: 'user_id,item_id', ignoreDuplicates: true });
-  if (insertError) throw new Error(`loadMoreNew: ${insertError.message}`);
-
+  const itemIds = planned.map((p) => p.itemId);
   const items = await getItems(itemIds);
   const cardStates: Record<string, CardState> = {};
   for (const itemId of itemIds) cardStates[itemId] = createCard(itemId, today);
