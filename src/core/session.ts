@@ -30,6 +30,11 @@ export interface BuildQueueInput {
   unseenItemIds: string[];
   /** How many new items were already introduced today (counts toward newPerDay). */
   newIntroducedToday: number;
+  /**
+   * Overrides the daily limit. Use it when the caller already decided how many new
+   * items to teach (for example per-deck limits applied by the database).
+   */
+  newQuota?: number;
   today: DateString;
   config?: Partial<SessionConfig>;
   rng?: Rng;
@@ -57,7 +62,10 @@ export function buildQueue(input: BuildQueueInput): BuildQueueResult {
 
   const pendingNew = input.cards.filter(isNewCard);
 
-  const quota = Math.max(0, config.newPerDay - input.newIntroducedToday);
+  const quota =
+    input.newQuota !== undefined
+      ? Math.max(0, input.newQuota)
+      : Math.max(0, config.newPerDay - input.newIntroducedToday);
   const introduce = input.unseenItemIds.slice(0, quota);
 
   const toItem = (itemId: string, isNew: boolean): QueueItem => ({
