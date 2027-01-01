@@ -6,7 +6,36 @@ import type { Language } from '../../services/cardsRepo';
 import { t } from '../../i18n/en';
 import { useSession, type CurrentCard } from './useSession';
 
-export default function StudyScreen({ language }: { language: Language }) {
+export default function StudyScreen({
+  language,
+  languages,
+  onLanguageChange,
+}: {
+  language: Language;
+  languages: Language[];
+  onLanguageChange: (language: Language) => void;
+}) {
+  return (
+    <section>
+      <div role="group" aria-label={t.selectStudyLanguage} style={{ display: 'flex', gap: 8, marginBottom: 16 }}>
+        {languages.map((option) => (
+          <button
+            key={option.code}
+            type="button"
+            aria-pressed={language.code === option.code}
+            disabled={language.code === option.code}
+            onClick={() => onLanguageChange(option)}
+          >
+            {option.name}
+          </button>
+        ))}
+      </div>
+      <StudySession language={language} />
+    </section>
+  );
+}
+
+function StudySession({ language }: { language: Language }) {
   const s = useSession(language.code);
 
   if (s.status === 'loading') return <p>{t.loading}</p>;

@@ -37,7 +37,8 @@ export const t = {
   dictionary: 'Open dictionary',
   progress: (reps: number, lapses: number, lastReviewed: string | null) =>
     `Reps: ${reps} · Lapses: ${lapses}${lastReviewed ? ` · Last: ${lastReviewed}` : ''}`,
-  options: 'Options',
+  selectStudyLanguage: 'Study language',
+  screenNavigation: 'Main navigation',
   study: 'Study',
   stats: 'Statistics',
   settings: 'Settings',
