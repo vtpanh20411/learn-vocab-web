@@ -128,7 +128,11 @@ export default function StatsScreen({ language }: { language: Language }) {
                   />
                 </div>
                 {expandedDeck === deck.name && (
-                  <DeckDetails languageCode={language.code} deckName={deck.name} />
+                  <DeckDetails
+                    languageCode={language.code}
+                    deckName={deck.name}
+                    onClose={() => setExpandedDeck(null)}
+                  />
                 )}
               </div>
             ))}
@@ -139,7 +143,15 @@ export default function StatsScreen({ language }: { language: Language }) {
   );
 }
 
-function DeckDetails({ languageCode, deckName }: { languageCode: string; deckName: string }) {
+function DeckDetails({
+  languageCode,
+  deckName,
+  onClose,
+}: {
+  languageCode: string;
+  deckName: string;
+  onClose: () => void;
+}) {
   const [words, setWords] = useState<DeckWordProgress[] | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [retry, setRetry] = useState(0);
@@ -180,7 +192,7 @@ function DeckDetails({ languageCode, deckName }: { languageCode: string; deckNam
           <tr style={{ textAlign: 'left', borderBottom: '1px solid #ddd' }}>
             <th scope="col" style={{ padding: 8 }}>{s.item}</th>
             <th scope="col" style={{ padding: 8 }}>{s.wordStage}</th>
-            <th scope="col" style={{ padding: 8 }}>{s.lastLearned}</th>
+            <th scope="col" style={{ padding: 8 }}>{s.spaceBox}</th>
             <th scope="col" style={{ padding: 8 }}>{s.nextLearnDate}</th>
           </tr>
         </thead>
@@ -202,7 +214,7 @@ function DeckDetails({ languageCode, deckName }: { languageCode: string; deckNam
                 </td>
                 <td style={{ padding: 8, verticalAlign: 'top' }}>{stageLabel}</td>
                 <td style={{ padding: 8, verticalAlign: 'top' }}>
-                  {stage === 'toLearn' ? '' : formatDate(card?.lastReviewed ?? null, '')}
+                  {card && card.reps > 0 ? s.boxNumber(card.box + 1) : ''}
                 </td>
                 <td style={{ padding: 8, verticalAlign: 'top' }}>
                   {stage === 'toLearn' ? '' : formatDate(card?.dueDate ?? null, '')}
@@ -212,6 +224,9 @@ function DeckDetails({ languageCode, deckName }: { languageCode: string; deckNam
           })}
         </tbody>
       </table>
+      <button type="button" onClick={onClose} style={{ marginTop: 12 }}>
+        {s.hideDeckDetails}
+      </button>
     </div>
   );
 }
