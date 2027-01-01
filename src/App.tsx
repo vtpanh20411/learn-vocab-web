@@ -16,6 +16,7 @@ export default function App() {
   const [languagesError, setLanguagesError] = useState<string | null>(null);
   const [isSigningOut, setIsSigningOut] = useState(false);
   const [signOutError, setSignOutError] = useState<string | null>(null);
+  const [optionsOpen, setOptionsOpen] = useState(false);
   const { session, loading, error } = useAuth();
 
   useEffect(() => {
@@ -75,7 +76,58 @@ export default function App() {
 
   return (
     <main style={{ maxWidth: 520, margin: '0 auto', padding: 16 }}>
-      <h1>{t.appTitle}</h1>
+      <header style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 12, marginBottom: 12 }}>
+        <h1 style={{ margin: 0 }}>{t.appTitle}</h1>
+        <div style={{ position: 'relative' }}>
+          <button
+            type="button"
+            aria-expanded={optionsOpen}
+            aria-controls="app-options"
+            onClick={() => setOptionsOpen((open) => !open)}
+          >
+            {t.options}
+          </button>
+          {optionsOpen && (
+            <div
+              id="app-options"
+              style={{
+                position: 'absolute',
+                top: 'calc(100% + 6px)',
+                right: 0,
+                zIndex: 1,
+                minWidth: 160,
+                padding: 4,
+                display: 'grid',
+                gap: 4,
+                background: '#fff',
+                border: '1px solid #ddd',
+                borderRadius: 6,
+                boxShadow: '0 4px 12px #0002',
+              }}
+            >
+              {[
+                { target: 'study' as const, label: t.study },
+                { target: 'stats' as const, label: t.stats },
+                { target: 'settings' as const, label: t.settings },
+              ].map(({ target, label }) => (
+                <button
+                  key={target}
+                  type="button"
+                  disabled={screen === target}
+                  aria-current={screen === target ? 'page' : undefined}
+                  onClick={() => {
+                    setScreen(target);
+                    setOptionsOpen(false);
+                  }}
+                  style={{ textAlign: 'left' }}
+                >
+                  {label}
+                </button>
+              ))}
+            </div>
+          )}
+        </div>
+      </header>
       <p>{t.signedInAs} {session.user.email ?? session.user.id}</p>
       {signOutError && <p role="alert">{t.authErrorPrefix}{signOutError}</p>}
       <button onClick={handleSignOut} disabled={isSigningOut}>
@@ -92,17 +144,6 @@ export default function App() {
             {language.name}
           </button>
         ))}
-      </div>
-      <div style={{ display: 'flex', gap: 8, marginBottom: 16 }}>
-        <button type="button" onClick={() => setScreen('study')} disabled={screen === 'study'}>
-          {t.study}
-        </button>
-        <button type="button" onClick={() => setScreen('stats')} disabled={screen === 'stats'}>
-          {t.stats}
-        </button>
-        <button type="button" onClick={() => setScreen('settings')} disabled={screen === 'settings'}>
-          {t.settings}
-        </button>
       </div>
       {languagesLoading && <p>{t.loading}</p>}
       {languagesError && <p role="alert">{t.authErrorPrefix}{languagesError}</p>}

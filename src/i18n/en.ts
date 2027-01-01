@@ -37,6 +37,7 @@ export const t = {
   dictionary: 'Open dictionary',
   progress: (reps: number, lapses: number, lastReviewed: string | null) =>
     `Reps: ${reps} · Lapses: ${lapses}${lastReviewed ? ` · Last: ${lastReviewed}` : ''}`,
+  options: 'Options',
   study: 'Study',
   stats: 'Statistics',
   settings: 'Settings',
@@ -69,9 +70,11 @@ export const tStats = {
   deckDetailsLoading: 'Loading words...',
   deckDetailsFailed: 'Could not load words for this deck.',
   deckDetailsRetry: 'Retry',
+  hideDeckDetails: 'Hide list',
   item: 'Item',
   toLearn: 'To learn',
   wordStage: 'Status',
-  lastLearned: 'Last learn',
+  spaceBox: 'Space box',
   nextLearnDate: 'Next learn',
+  boxNumber: (box: number) => `Box ${box}`,
 };
