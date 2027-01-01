@@ -1,6 +1,6 @@
 import { useState } from 'react';
-import { t } from './i18n/en';
-import { signInWithGoogle } from './services/auth';
+import { t } from '../../i18n/en';
+import { signInWithGoogle } from '../../services/auth';
 
 interface LoginScreenProps {
   sessionError: string | null;

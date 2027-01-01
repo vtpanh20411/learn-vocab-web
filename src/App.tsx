@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import LoginScreen from './LoginScreen';
+import LoginScreen from './features/auth/LoginScreen';
 import { t } from './i18n/en';
 import { signOut } from './services/auth';
 import { useAuth } from './useAuth';
