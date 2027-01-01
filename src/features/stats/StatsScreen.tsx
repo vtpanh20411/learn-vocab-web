@@ -174,35 +174,45 @@ function DeckDetails({ languageCode, deckName }: { languageCode: string; deckNam
   if (!words) return <p>{s.deckDetailsLoading}</p>;
 
   return (
-    <ol style={{ display: 'grid', gap: 8, paddingLeft: 24, margin: '12px 0' }}>
-      {words.map(({ item, card }) => {
-        const stage = getDeckWordStage(card);
-        const stageLabel = {
-          toLearn: s.toLearn,
-          learning: s.stageLearning,
-          reviewing: s.stageReviewing,
-          mastered: s.stageMastered,
-        }[stage];
-        return (
-          <li key={item.id} style={{ border: '1px solid #eee', borderRadius: 8, padding: 10 }}>
-            <strong>{item.term}</strong>
-            {item.pronunciation && <span style={{ color: '#666' }}> ({item.pronunciation})</span>}
-            <div style={{ color: '#555', marginTop: 2 }}>{item.meaning}</div>
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, minmax(0, 1fr))', gap: 4, marginTop: 8, fontSize: 13 }}>
-              <span>{s.wordStage}: <strong>{stageLabel}</strong></span>
-              <span>
-                {s.reviewCycle}:{' '}
-                <strong>
-                  {card && card.reps > 0 ? `${s.spacedReview} · ${s.boxNumber(card.box + 1)}` : s.notInCycle}
-                </strong>
-              </span>
-              <span>{s.lastLearned}: <strong>{formatDate(card?.lastReviewed ?? null, s.notLearnedYet)}</strong></span>
-              <span>{s.nextLearnDate}: <strong>{formatDate(card?.dueDate ?? null, s.notScheduled)}</strong></span>
-            </div>
-          </li>
-        );
-      })}
-    </ol>
+    <div style={{ overflowX: 'auto', marginTop: 12 }}>
+      <table style={{ width: '100%', minWidth: 520, borderCollapse: 'collapse', fontSize: 13 }}>
+        <thead>
+          <tr style={{ textAlign: 'left', borderBottom: '1px solid #ddd' }}>
+            <th scope="col" style={{ padding: 8 }}>{s.item}</th>
+            <th scope="col" style={{ padding: 8 }}>{s.wordStage}</th>
+            <th scope="col" style={{ padding: 8 }}>{s.lastLearned}</th>
+            <th scope="col" style={{ padding: 8 }}>{s.nextLearnDate}</th>
+          </tr>
+        </thead>
+        <tbody>
+          {words.map(({ item, card }) => {
+            const stage = getDeckWordStage(card);
+            const stageLabel = {
+              toLearn: s.toLearn,
+              learning: s.stageLearning,
+              reviewing: s.stageReviewing,
+              mastered: s.stageMastered,
+            }[stage];
+            return (
+              <tr key={item.id} style={{ borderBottom: '1px solid #eee' }}>
+                <td style={{ padding: 8, verticalAlign: 'top' }}>
+                  <strong>{item.term}</strong>
+                  {item.pronunciation && <span style={{ color: '#666' }}> ({item.pronunciation})</span>}
+                  <div style={{ color: '#555', marginTop: 2 }}>{item.meaning}</div>
+                </td>
+                <td style={{ padding: 8, verticalAlign: 'top' }}>{stageLabel}</td>
+                <td style={{ padding: 8, verticalAlign: 'top' }}>
+                  {stage === 'toLearn' ? '' : formatDate(card?.lastReviewed ?? null, '')}
+                </td>
+                <td style={{ padding: 8, verticalAlign: 'top' }}>
+                  {stage === 'toLearn' ? '' : formatDate(card?.dueDate ?? null, '')}
+                </td>
+              </tr>
+            );
+          })}
+        </tbody>
+      </table>
+    </div>
   );
 }
 
