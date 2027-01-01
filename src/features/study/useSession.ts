@@ -1,14 +1,14 @@
 import { useCallback, useEffect, useState } from 'react';
-import { answer, currentItem, extendWithNew, isFinished, remaining, startSession } from '../core';
-import type { Rating, Session } from '../core';
+import { answer, currentItem, extendWithNew, isFinished, remaining, startSession } from '../../core';
+import type { Rating, Session } from '../../core';
 import {
   loadTodaySession,
   recordAnswer,
   type Item,
   type TodaySession,
-} from '../services/cardsRepo';
-import { loadMoreNew } from '../services/learningRepo';
-import { t } from '../i18n/en';
+} from '../../services/cardsRepo';
+import { loadMoreNew } from '../../services/learningRepo';
+import { t } from '../../i18n/en';
 
 export interface CurrentCard {
   item: Item;

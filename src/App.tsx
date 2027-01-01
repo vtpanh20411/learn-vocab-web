@@ -1,9 +1,9 @@
 import { useEffect, useState } from 'react';
-import LoginScreen from './LoginScreen';
+import LoginScreen from './features/auth/LoginScreen';
 import { t } from './i18n/en';
 import { signOut } from './services/auth';
-import { useAuth } from './useAuth';
-import StudyScreen from './components/StudyScreen';
+import { useAuth } from './features/auth/useAuth';
+import StudyScreen from './features/study/StudyScreen';
 import StatsScreen from './features/stats/StatsScreen';
 import SettingsScreen from './features/settings/SettingsScreen';
 import { listLanguages, setActiveLanguage, type Language } from './services/cardsRepo';

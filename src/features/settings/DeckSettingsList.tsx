@@ -63,8 +63,6 @@ export default function DeckSettingsList({ languageCode }: { languageCode: strin
 
   return (
     <section style={{ display: 'grid', gap: 12 }}>
-      <h3 style={{ margin: 0 }}>{s.title}</h3>
-      <p style={{ margin: 0 }}>{s.intro}</p>
       {error && <p role="alert" style={{ color: '#b00020', margin: 0 }}>{error}</p>}
 
       <ul style={{ listStyle: 'none', padding: 0, margin: 0, display: 'grid', gap: 8 }}>
