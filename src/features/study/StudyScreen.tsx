@@ -1,9 +1,9 @@
 import { useState, type CSSProperties, type KeyboardEvent } from 'react';
-import type { Rating } from '../core';
-import { dictionaryLink } from '../lib/links';
-import { speak } from '../lib/speech';
-import type { Language } from '../services/cardsRepo';
-import { t } from '../i18n/en';
+import type { Rating } from '../../core';
+import { dictionaryLink } from '../../lib/links';
+import { speak } from '../../lib/speech';
+import type { Language } from '../../services/cardsRepo';
+import { t } from '../../i18n/en';
 import { useSession, type CurrentCard } from './useSession';
 
 export default function StudyScreen({ language }: { language: Language }) {
